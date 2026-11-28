@@ -273,3 +273,60 @@ footer.site .disclosure { margin-top: 10px; font-size: 12.5px; }
   background: var(--ink); color: #fff; border-radius: 4px;
   font-size: 12px; vertical-align: 2px;
 }
+
+/* ブログ：検索・絞り込みツールバー */
+.toolbar {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--bg); padding: 14px 0 10px;
+  border-bottom: 1px solid var(--border);
+}
+.search-row { display: flex; gap: 8px; }
+.search-row input[type="search"] {
+  flex: 1; padding: 12px 14px; font-size: 16px;
+  border: 1px solid var(--border); border-radius: 10px;
+  background: var(--surface); color: var(--text);
+}
+.search-row button {
+  width: 44px; border: 1px solid var(--border); border-radius: 10px;
+  background: var(--surface); color: var(--muted); font-size: 18px; cursor: pointer;
+}
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.chip {
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  border-radius: 999px; padding: 6px 14px; font-size: 14px; cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.chip.is-active { background: var(--ink); color: #fff; border-color: var(--ink); }
+.tool-row {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 10px; font-size: 14px; color: var(--muted);
+}
+.sort-label select {
+  font-size: 14px; padding: 4px 8px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+}
+.latest-list, .rank-list { list-style: none; margin: 0; padding: 0; }
+.latest-list li, .rank-list li {
+  display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+  padding: 10px 2px; border-bottom: 1px solid var(--border);
+}
+.latest-list .date { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.cat-tag {
+  background: var(--accent-soft); color: var(--ink); border-radius: 4px;
+  font-size: 12px; padding: 0 8px; white-space: nowrap;
+}
+.rank {
+  background: var(--ink); color: #fff; border-radius: 50%;
+  width: 24px; height: 24px; line-height: 24px; text-align: center;
+  font-size: 13px; flex: none; align-self: center;
+}
+.item-date { color: var(--muted); font-size: 13px; margin-left: 10px; white-space: nowrap; }
+.empty-msg { padding: 24px 0; color: var(--muted); }
+#to-top {
+  position: fixed; right: 18px; bottom: 18px; z-index: 30;
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--ink); color: #fff; border: none; font-size: 20px;
+  cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 0.2s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+#to-top.show { opacity: 1; pointer-events: auto; }

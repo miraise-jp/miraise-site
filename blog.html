@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ブログ｜未来図MIRAise</title>
-<meta name="description" content="未来図MIRAiseのブログと、note記事のカテゴリ別一覧。フォートナイトのPing・FPS対策、PCトラブル、行動分析など。">
+<meta name="description" content="未来図MIRAiseのブログと、note記事のカテゴリ別一覧。キーワード検索・カテゴリ絞り込み・新着・人気ランキングに対応。フォートナイトのPing・FPS対策、PCトラブル、行動分析など。">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -21,23 +21,64 @@
 <main>
   <div class="wrap">
     <h1 class="page-title">ブログ</h1>
-    <p>このサイトの記事と、noteに置いている読み物をカテゴリ別にまとめています。noteの記事はリンク先でお読みください。</p>
+    <p>このサイトの記事と、noteに置いている読み物をまとめています。キーワード検索やカテゴリで絞り込めます。noteの記事はリンク先でお読みください。</p>
 
-    <nav class="cat-nav" aria-label="カテゴリ">
-      <a href="#site">このサイトの記事</a>
-      <a href="#fortnite-ping">フォートナイト｜Ping・回線</a>
-      <a href="#fortnite-fps">フォートナイト｜FPS・設定</a>
-      <a href="#pc">PC・トラブル解決</a>
-      <a href="#network">回線・ネットワーク</a>
-      <a href="#gadget">ガジェット・機材</a>
-      <a href="#behavior">行動分析</a>
-      <a href="#ai">AI・サービス</a>
-    </nav>
+    <div class="toolbar" role="search">
+      <div class="search-row">
+        <input type="search" id="q" placeholder="記事を検索（例：Ping、スリープ、マイク）" aria-label="記事を検索">
+        <button type="button" id="q-clear" aria-label="検索をクリア">×</button>
+      </div>
+      <div class="chip-row" id="chips" role="group" aria-label="カテゴリで絞り込み">
+        <button type="button" class="chip is-active" data-cat="all">すべて</button>
+        <button type="button" class="chip" data-cat="fortnite-ping">フォートナイト｜Ping・回線</button>
+        <button type="button" class="chip" data-cat="fortnite-fps">フォートナイト｜FPS・設定</button>
+        <button type="button" class="chip" data-cat="pc">PC・トラブル解決</button>
+        <button type="button" class="chip" data-cat="network">回線・ネットワーク</button>
+        <button type="button" class="chip" data-cat="gadget">ガジェット・機材</button>
+        <button type="button" class="chip" data-cat="behavior">行動分析</button>
+        <button type="button" class="chip" data-cat="ai">AI・サービス</button>
+        <button type="button" class="chip" data-cat="paid">有料のみ</button>
+      </div>
+      <div class="tool-row">
+        <span id="count" aria-live="polite"></span>
+        <label class="sort-label">並び替え
+          <select id="sort" aria-label="並び替え">
+            <option value="cat">カテゴリ順</option>
+            <option value="new">新着順</option>
+            <option value="pop">人気順</option>
+          </select>
+        </label>
+      </div>
+    </div>
 
+    <section class="block" id="latest-sec">
+      <h2>新着記事</h2>
+      <ul class="latest-list">
+        <li><span class="date">2026-11-28</span><span class="cat-tag">AI・サービス</span><a href="https://note.com/brisk_zinnia5459/n/ncfc0cb31e8ae" target="_blank" rel="noopener">課金したのに、メインチャットはSparkのままだった｜Museのモデルが切り替わらない件</a></li>
+        <li><span class="date">2026-11-27</span><span class="cat-tag">フォートナイト｜FPS・設定</span><a href="https://note.com/brisk_zinnia5459/n/n9766e95ba167" target="_blank" rel="noopener">ロビーでGPU使用率41%→22%に下がった。原因はロビーのフレームレート上限120だった</a></li>
+        <li><span class="date">2026-11-26</span><span class="cat-tag">行動分析</span><a href="https://note.com/brisk_zinnia5459/n/n761f72f10d61" target="_blank" rel="noopener">なぜ人は「無料」に弱いのか｜損得で読む行動分析・第2回</a></li>
+        <li><span class="date">2026-11-25</span><span class="cat-tag">PC・トラブル解決</span><a href="https://note.com/brisk_zinnia5459/n/n25adbf907c69" target="_blank" rel="noopener">スリープにしたはずのPCが起きていた。powercfgで調べたら「一度も寝ていなかった」話</a></li>
+        <li><span class="date">2026-11-24</span><span class="cat-tag">PC・トラブル解決</span><a href="https://note.com/brisk_zinnia5459/n/nfc67d18bd818" target="_blank" rel="noopener">YouTubeだけ重いChrome、原因は7.4GBに膨れたプロファイルと切れていたGPU描画だった</a></li>
+      </ul>
+    </section>
+
+    <section class="block" id="popular-sec">
+      <h2>人気記事</h2>
+      <ol class="rank-list">
+        <li><span class="rank">1</span><a href="https://note.com/brisk_zinnia5459/n/n15841813c3a3" target="_blank" rel="noopener">FortniteのPingは本当に回線で決まるのか？10Gbps回線でも撃ち負ける理由（有料版）</a><span class="paid">有料</span></li>
+        <li><span class="rank">2</span><a href="https://note.com/brisk_zinnia5459/n/n7de186076b8b" target="_blank" rel="noopener">10ギガ光回線を比較するときの正しい判断手順｜「月額の安さ」と「最大○万円」に惑わされないために</a></li>
+        <li><span class="rank">3</span><a href="https://note.com/brisk_zinnia5459/n/n98961aea1bee" target="_blank" rel="noopener">5年使ったマイクのノイズに限界が来て、FIFINE K688に買い替えた話</a></li>
+        <li><span class="rank">4</span><a href="https://note.com/brisk_zinnia5459/n/nb78ae25638d6" target="_blank" rel="noopener">CPUグリスは交換するべき？塗り替え時期とCPUクーラー交換の判断基準</a></li>
+        <li><span class="rank">5</span><a href="https://note.com/brisk_zinnia5459/n/n7236d3502bb1" target="_blank" rel="noopener">なぜ人は「残りわずか」で急いでしまうのか｜損得で読む行動分析・第1回</a><span class="paid">有料</span></li>
+      </ol>
+      <p class="muted">noteの閲覧数をもとに集計（2026年11月27日時点）。</p>
+    </section>
+
+    <div id="grouped">
     <section class="block" id="site">
       <h2>このサイトの記事</h2>
       <ul class="blog-grid">
-        <li class="blog-card">
+        <li class="blog-card article-item" data-cat="ai" data-title="課金したのに、メインチャットはSparkのままだった Muse モデル" data-date="2026-11-28" data-pv="0">
           <div class="thumb">
             <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg>
           </div>
@@ -47,7 +88,7 @@
             <p>Museの有料プランPowerに加入したのに、メインチャットだけ旧モデル「Spark」のまま切り替わらなかった話。同じ報告がXにもありました。</p>
           </div>
         </li>
-        <li class="blog-card">
+        <li class="blog-card article-item" data-cat="ai" data-title="要約レポートって何が届く サービスのご紹介 インタビュー 音声" data-date="2026-11-28" data-pv="0">
           <div class="thumb">
             <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
           </div>
@@ -60,77 +101,178 @@
       </ul>
     </section>
 
-    <section class="block" id="fortnite-ping">
+    <section class="block cat-sec" id="fortnite-ping">
       <h2>フォートナイト｜Ping・回線 <span class="cat-count">note 6本</span></h2>
       <ul class="note-list">
-        <li><a href="https://note.com/brisk_zinnia5459/n/nd7292ac5d5eb" target="_blank" rel="noopener">FortniteのPingを正しく測定する方法｜ゲーム内表示と外部測定の違い</a></li>
-        <li><a href="https://note.com/brisk_zinnia5459/n/n26d67abd4721" target="_blank" rel="noopener">FortniteのPingは低いのにラグい！パケットロスと通信の揺れを調べる方法</a></li>
-        <li><a href="https://note.com/brisk_zinnia5459/n/n6a6e45bd6a7d" target="_blank" rel="noopener">FortniteのPingはLANケーブルで変わる？Cat6・Cat6A・Cat7の違い</a></li>
-        <li><a href="https://note.com/brisk_zinnia5459/n/n90529192ce60" target="_blank" rel="noopener">10Gbps回線でFortniteのPingを実測してみた｜東京サーバーで8〜12msになる理由</a></li>
-        <li><a href="https://note.com/brisk_zinnia5459/n/ncbc76eca785c" target="_blank" rel="noopener">FortniteのPingは本当に回線で決まるのか？10Gbps回線でも撃ち負ける理由（無料ハブ版）</a></li>
-        <li><a href="https://note.com/brisk_zinnia5459/n/n15841813c3a3" target="_blank" rel="noopener">FortniteのPingは本当に回線で決まるのか？10Gbps回線でも撃ち負ける理由（有料版）</a><span class="paid">有料</span></li>
+        <li class="article-item" data-cat="fortnite-ping" data-title="FortniteのPingを正しく測定する方法｜ゲーム内表示と外部測定の違い" data-date="2026-11-21" data-pv="4"><a href="https://note.com/brisk_zinnia5459/n/nd7292ac5d5eb" target="_blank" rel="noopener">FortniteのPingを正しく測定する方法｜ゲーム内表示と外部測定の違い</a><span class="item-date">2026-11-21</span></li>
+        <li class="article-item" data-cat="fortnite-ping" data-title="FortniteのPingは低いのにラグい！パケットロスと通信の揺れを調べる方法" data-date="2026-11-22" data-pv="2"><a href="https://note.com/brisk_zinnia5459/n/n26d67abd4721" target="_blank" rel="noopener">FortniteのPingは低いのにラグい！パケットロスと通信の揺れを調べる方法</a><span class="item-date">2026-11-22</span></li>
+        <li class="article-item" data-cat="fortnite-ping" data-title="FortniteのPingはLANケーブルで変わる？Cat6・Cat6A・Cat7の違い" data-date="2026-11-21" data-pv="2"><a href="https://note.com/brisk_zinnia5459/n/n6a6e45bd6a7d" target="_blank" rel="noopener">FortniteのPingはLANケーブルで変わる？Cat6・Cat6A・Cat7の違い</a><span class="item-date">2026-11-21</span></li>
+        <li class="article-item" data-cat="fortnite-ping" data-title="10Gbps回線でFortniteのPingを実測してみた｜東京サーバーで8〜12msになる理由" data-date="2026-11-21" data-pv="3"><a href="https://note.com/brisk_zinnia5459/n/n90529192ce60" target="_blank" rel="noopener">10Gbps回線でFortniteのPingを実測してみた｜東京サーバーで8〜12msになる理由</a><span class="item-date">2026-11-21</span></li>
+        <li class="article-item" data-cat="fortnite-ping" data-title="FortniteのPingは本当に回線で決まるのか？10Gbps回線でも撃ち負ける理由（無料ハブ版）" data-date="2026-11-21" data-pv="2"><a href="https://note.com/brisk_zinnia5459/n/ncbc76eca785c" target="_blank" rel="noopener">FortniteのPingは本当に回線で決まるのか？10Gbps回線でも撃ち負ける理由（無料ハブ版）</a><span class="item-date">2026-11-21</span></li>
+        <li class="article-item" data-cat="fortnite-ping" data-title="FortniteのPingは本当に回線で決まるのか？10Gbps回線でも撃ち負ける理由（有料版）" data-date="2026-11-10" data-pv="12" data-paid="1"><a href="https://note.com/brisk_zinnia5459/n/n15841813c3a3" target="_blank" rel="noopener">FortniteのPingは本当に回線で決まるのか？10Gbps回線でも撃ち負ける理由（有料版）</a><span class="paid">有料</span><span class="item-date">2026-11-10</span></li>
       </ul>
     </section>
 
-    <section class="block" id="fortnite-fps">
+    <section class="block cat-sec" id="fortnite-fps">
       <h2>フォートナイト｜FPS・設定 <span class="cat-count">note 5本</span></h2>
       <ul class="note-list">
-        <li><a href="https://note.com/brisk_zinnia5459/n/n43f758ab0c25" target="_blank" rel="noopener">Fortniteがカクつく原因は？FPS・Ping・入力遅延を切り分ける方法</a></li>
-        <li><a href="https://note.com/brisk_zinnia5459/n/nda8501029f50" target="_blank" rel="noopener">Fortniteが重い・FPSが落ちる原因は熱？ゲーミングPCの温度を確認する方法</a></li>
-        <li><a href="https://note.com/brisk_zinnia5459/n/n9766e95ba167" target="_blank" rel="noopener">ロビーでGPU使用率41%→22%に下がった。原因はロビーのフレームレート上限120だった</a></li>
-        <li><a href="https://note.com/brisk_zinnia5459/n/n5d0d185936a8" target="_blank" rel="noopener">FortniteのPADは有線と無線どちらが有利？入力遅延と接続方式の違い</a></li>
-        <li><a href="https://note.com/brisk_zinnia5459/n/n5b0cacf470be" target="_blank" rel="noopener">Fortniteのプレイ動画をOBSで録画する方法｜画質とファイル容量の調整</a></li>
+        <li class="article-item" data-cat="fortnite-fps" data-title="Fortniteがカクつく原因は？FPS・Ping・入力遅延を切り分ける方法" data-date="2026-11-21" data-pv="4"><a href="https://note.com/brisk_zinnia5459/n/n43f758ab0c25" target="_blank" rel="noopener">Fortniteがカクつく原因は？FPS・Ping・入力遅延を切り分ける方法</a><span class="item-date">2026-11-21</span></li>
+        <li class="article-item" data-cat="fortnite-fps" data-title="Fortniteが重い・FPSが落ちる原因は熱？ゲーミングPCの温度を確認する方法" data-date="2026-11-21" data-pv="2"><a href="https://note.com/brisk_zinnia5459/n/nda8501029f50" target="_blank" rel="noopener">Fortniteが重い・FPSが落ちる原因は熱？ゲーミングPCの温度を確認する方法</a><span class="item-date">2026-11-21</span></li>
+        <li class="article-item" data-cat="fortnite-fps" data-title="ロビーでGPU使用率41%→22%に下がった。原因はロビーのフレームレート上限120だった" data-date="2026-11-27" data-pv="0"><a href="https://note.com/brisk_zinnia5459/n/n9766e95ba167" target="_blank" rel="noopener">ロビーでGPU使用率41%→22%に下がった。原因はロビーのフレームレート上限120だった</a><span class="item-date">2026-11-27</span></li>
+        <li class="article-item" data-cat="fortnite-fps" data-title="FortniteのPADは有線と無線どちらが有利？入力遅延と接続方式の違い" data-date="2026-11-21" data-pv="2"><a href="https://note.com/brisk_zinnia5459/n/n5d0d185936a8" target="_blank" rel="noopener">FortniteのPADは有線と無線どちらが有利？入力遅延と接続方式の違い</a><span class="item-date">2026-11-21</span></li>
+        <li class="article-item" data-cat="fortnite-fps" data-title="Fortniteのプレイ動画をOBSで録画する方法｜画質とファイル容量の調整" data-date="2026-11-22" data-pv="4"><a href="https://note.com/brisk_zinnia5459/n/n5b0cacf470be" target="_blank" rel="noopener">Fortniteのプレイ動画をOBSで録画する方法｜画質とファイル容量の調整</a><span class="item-date">2026-11-22</span></li>
       </ul>
     </section>
 
-    <section class="block" id="pc">
+    <section class="block cat-sec" id="pc">
       <h2>PC・トラブル解決 <span class="cat-count">note 3本</span></h2>
       <ul class="note-list">
-        <li><a href="https://note.com/brisk_zinnia5459/n/nfc67d18bd818" target="_blank" rel="noopener">YouTubeだけ重いChrome、原因は7.4GBに膨れたプロファイルと切れていたGPU描画だった</a></li>
-        <li><a href="https://note.com/brisk_zinnia5459/n/n25adbf907c69" target="_blank" rel="noopener">スリープにしたはずのPCが起きていた。powercfgで調べたら「一度も寝ていなかった」話</a></li>
-        <li><a href="https://note.com/brisk_zinnia5459/n/nb78ae25638d6" target="_blank" rel="noopener">CPUグリスは交換するべき？塗り替え時期とCPUクーラー交換の判断基準</a></li>
+        <li class="article-item" data-cat="pc" data-title="YouTubeだけ重いChrome、原因は7.4GBに膨れたプロファイルと切れていたGPU描画だった" data-date="2026-11-24" data-pv="2"><a href="https://note.com/brisk_zinnia5459/n/nfc67d18bd818" target="_blank" rel="noopener">YouTubeだけ重いChrome、原因は7.4GBに膨れたプロファイルと切れていたGPU描画だった</a><span class="item-date">2026-11-24</span></li>
+        <li class="article-item" data-cat="pc" data-title="スリープにしたはずのPCが起きていた。powercfgで調べたら「一度も寝ていなかった」話" data-date="2026-11-25" data-pv="1"><a href="https://note.com/brisk_zinnia5459/n/n25adbf907c69" target="_blank" rel="noopener">スリープにしたはずのPCが起きていた。powercfgで調べたら「一度も寝ていなかった」話</a><span class="item-date">2026-11-25</span></li>
+        <li class="article-item" data-cat="pc" data-title="CPUグリスは交換するべき？塗り替え時期とCPUクーラー交換の判断基準" data-date="2026-11-22" data-pv="7"><a href="https://note.com/brisk_zinnia5459/n/nb78ae25638d6" target="_blank" rel="noopener">CPUグリスは交換するべき？塗り替え時期とCPUクーラー交換の判断基準</a><span class="item-date">2026-11-22</span></li>
       </ul>
     </section>
 
-    <section class="block" id="network">
+    <section class="block cat-sec" id="network">
       <h2>回線・ネットワーク <span class="cat-count">note 2本</span></h2>
       <ul class="note-list">
-        <li><a href="https://note.com/brisk_zinnia5459/n/n7de186076b8b" target="_blank" rel="noopener">10ギガ光回線を比較するときの正しい判断手順｜「月額の安さ」と「最大○万円」に惑わされないために</a></li>
-        <li><a href="https://note.com/brisk_zinnia5459/n/n94a8fbbf2017" target="_blank" rel="noopener">公衆Wi-FiでVPNは必要か｜できること・できないことを正直に整理する</a></li>
+        <li class="article-item" data-cat="network" data-title="10ギガ光回線を比較するときの正しい判断手順｜「月額の安さ」と「最大○万円」に惑わされないために" data-date="2026-11-22" data-pv="11"><a href="https://note.com/brisk_zinnia5459/n/n7de186076b8b" target="_blank" rel="noopener">10ギガ光回線を比較するときの正しい判断手順｜「月額の安さ」と「最大○万円」に惑わされないために</a><span class="item-date">2026-11-22</span></li>
+        <li class="article-item" data-cat="network" data-title="公衆Wi-FiでVPNは必要か｜できること・できないことを正直に整理する" data-date="2026-11-23" data-pv="4"><a href="https://note.com/brisk_zinnia5459/n/n94a8fbbf2017" target="_blank" rel="noopener">公衆Wi-FiでVPNは必要か｜できること・できないことを正直に整理する</a><span class="item-date">2026-11-23</span></li>
       </ul>
     </section>
 
-    <section class="block" id="gadget">
+    <section class="block cat-sec" id="gadget">
       <h2>ガジェット・機材 <span class="cat-count">note 3本</span></h2>
       <ul class="note-list">
-        <li><a href="https://note.com/brisk_zinnia5459/n/n98961aea1bee" target="_blank" rel="noopener">5年使ったマイクのノイズに限界が来て、FIFINE K688に買い替えた話</a></li>
-        <li><a href="https://note.com/brisk_zinnia5459/n/n259f0807dd0e" target="_blank" rel="noopener">Discordのマイクに机の振動が入る！原因と防振対策を実体験から解説</a></li>
-        <li><a href="https://note.com/brisk_zinnia5459/n/nff7f1ac213f6" target="_blank" rel="noopener">スマホの容量不足で買い替えるのはまだ早い。写真・動画の保存方法を見直すだけで変わる話</a><span class="paid">有料</span></li>
+        <li class="article-item" data-cat="gadget" data-title="5年使ったマイクのノイズに限界が来て、FIFINE K688に買い替えた話" data-date="2026-11-21" data-pv="10"><a href="https://note.com/brisk_zinnia5459/n/n98961aea1bee" target="_blank" rel="noopener">5年使ったマイクのノイズに限界が来て、FIFINE K688に買い替えた話</a><span class="item-date">2026-11-21</span></li>
+        <li class="article-item" data-cat="gadget" data-title="Discordのマイクに机の振動が入る！原因と防振対策を実体験から解説" data-date="2026-11-21" data-pv="3"><a href="https://note.com/brisk_zinnia5459/n/n259f0807dd0e" target="_blank" rel="noopener">Discordのマイクに机の振動が入る！原因と防振対策を実体験から解説</a><span class="item-date">2026-11-21</span></li>
+        <li class="article-item" data-cat="gadget" data-title="スマホの容量不足で買い替えるのはまだ早い。写真・動画の保存方法を見直すだけで変わる話" data-date="2026-11-10" data-pv="1" data-paid="1"><a href="https://note.com/brisk_zinnia5459/n/nff7f1ac213f6" target="_blank" rel="noopener">スマホの容量不足で買い替えるのはまだ早い。写真・動画の保存方法を見直すだけで変わる話</a><span class="paid">有料</span><span class="item-date">2026-11-10</span></li>
       </ul>
     </section>
 
-    <section class="block" id="behavior">
+    <section class="block cat-sec" id="behavior">
       <h2>行動分析 <span class="cat-count">note 3本</span></h2>
       <ul class="note-list">
-        <li><a href="https://note.com/brisk_zinnia5459/n/n7236d3502bb1" target="_blank" rel="noopener">なぜ人は「残りわずか」で急いでしまうのか｜損得で読む行動分析・第1回</a><span class="paid">有料</span></li>
-        <li><a href="https://note.com/brisk_zinnia5459/n/n761f72f10d61" target="_blank" rel="noopener">なぜ人は「無料」に弱いのか｜損得で読む行動分析・第2回</a></li>
-        <li><a href="https://note.com/brisk_zinnia5459/n/n82ab04146766" target="_blank" rel="noopener">人間の行動はどこまで予測できるのか？「言葉」より「行動」を観察すると見えてくるもの</a><span class="paid">有料</span></li>
+        <li class="article-item" data-cat="behavior" data-title="なぜ人は「残りわずか」で急いでしまうのか｜損得で読む行動分析・第1回" data-date="2026-11-10" data-pv="7" data-paid="1"><a href="https://note.com/brisk_zinnia5459/n/n7236d3502bb1" target="_blank" rel="noopener">なぜ人は「残りわずか」で急いでしまうのか｜損得で読む行動分析・第1回</a><span class="paid">有料</span><span class="item-date">2026-11-10</span></li>
+        <li class="article-item" data-cat="behavior" data-title="なぜ人は「無料」に弱いのか｜損得で読む行動分析・第2回" data-date="2026-11-26" data-pv="1"><a href="https://note.com/brisk_zinnia5459/n/n761f72f10d61" target="_blank" rel="noopener">なぜ人は「無料」に弱いのか｜損得で読む行動分析・第2回</a><span class="item-date">2026-11-26</span></li>
+        <li class="article-item" data-cat="behavior" data-title="人間の行動はどこまで予測できるのか？「言葉」より「行動」を観察すると見えてくるもの" data-date="2026-11-10" data-pv="3" data-paid="1"><a href="https://note.com/brisk_zinnia5459/n/n82ab04146766" target="_blank" rel="noopener">人間の行動はどこまで予測できるのか？「言葉」より「行動」を観察すると見えてくるもの</a><span class="paid">有料</span><span class="item-date">2026-11-10</span></li>
       </ul>
     </section>
 
-    <section class="block" id="ai">
+    <section class="block cat-sec" id="ai">
       <h2>AI・サービス <span class="cat-count">note 1本</span></h2>
       <ul class="note-list">
-        <li><a href="https://note.com/brisk_zinnia5459/n/ncfc0cb31e8ae" target="_blank" rel="noopener">課金したのに、メインチャットはSparkのままだった｜Museのモデルが切り替わらない件</a></li>
+        <li class="article-item" data-cat="ai" data-title="課金したのに、メインチャットはSparkのままだった｜Museのモデルが切り替わらない件" data-date="2026-11-28" data-pv="0"><a href="https://note.com/brisk_zinnia5459/n/ncfc0cb31e8ae" target="_blank" rel="noopener">課金したのに、メインチャットはSparkのままだった｜Museのモデルが切り替わらない件</a><span class="item-date">2026-11-28</span></li>
       </ul>
     </section>
+    </div>
+
+    <section class="block" id="flat-sec" hidden>
+      <h2>記事一覧</h2>
+      <ul class="note-list" id="flat-list"></ul>
+    </section>
+    <p id="empty" class="empty-msg" hidden>条件に合う記事が見つかりませんでした。キーワードやカテゴリを変えてお試しください。</p>
 
   </div>
 </main>
+<button type="button" id="to-top" aria-label="ページの先頭へ戻る">↑</button>
 <footer class="site">
   <div class="wrap">未来図MIRAise（個人事業）<br>お仕事のご依頼・ご相談はココナラからお願いします。
   <p class="disclosure">Amazonのアソシエイトとして、未来図MIRAiseは適格販売により収入を得ています。</p>
   </div>
 </footer>
+<script>
+(function () {
+  var q = document.getElementById('q');
+  var clearBtn = document.getElementById('q-clear');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#chips .chip'));
+  var sortSel = document.getElementById('sort');
+  var count = document.getElementById('count');
+  var grouped = document.getElementById('grouped');
+  var flatSec = document.getElementById('flat-sec');
+  var flatList = document.getElementById('flat-list');
+  var emptyMsg = document.getElementById('empty');
+  var latestSec = document.getElementById('latest-sec');
+  var popularSec = document.getElementById('popular-sec');
+  var items = Array.prototype.slice.call(document.querySelectorAll('.article-item'));
+  var activeCat = 'all';
+
+  function matches(item) {
+    var text = (item.getAttribute('data-title') || '').toLowerCase();
+    var kw = q.value.trim().toLowerCase();
+    if (kw && text.indexOf(kw) === -1) return false;
+    if (activeCat === 'paid') return item.getAttribute('data-paid') === '1';
+    if (activeCat !== 'all') return item.getAttribute('data-cat') === activeCat;
+    return true;
+  }
+
+  function render() {
+    var hit = items.filter(matches);
+    var filtering = q.value.trim() !== '' || activeCat !== 'all';
+    var sortMode = sortSel.value;
+    count.textContent = '全' + items.length + '件中 ' + hit.length + '件';
+    emptyMsg.hidden = hit.length !== 0;
+    latestSec.style.display = filtering ? 'none' : '';
+    popularSec.style.display = filtering ? 'none' : '';
+    if (!filtering && sortMode === 'cat') {
+      grouped.hidden = false;
+      flatSec.hidden = true;
+      items.forEach(function (it) { it.style.display = ''; });
+      document.querySelectorAll('.cat-sec, #site').forEach(function (s) { s.style.display = ''; });
+      return;
+    }
+    grouped.hidden = true;
+    flatSec.hidden = false;
+    var sorted = hit.slice();
+    if (sortMode === 'new') {
+      sorted.sort(function (a, b) { return (b.getAttribute('data-date') || '').localeCompare(a.getAttribute('data-date') || ''); });
+    } else if (sortMode === 'pop') {
+      sorted.sort(function (a, b) { return (parseInt(b.getAttribute('data-pv') || '0', 10) - parseInt(a.getAttribute('data-pv') || '0', 10)); });
+    }
+    flatList.innerHTML = '';
+    sorted.forEach(function (it) {
+      var li = document.createElement('li');
+      var link = it.querySelector('a');
+      if (link) {
+        var a = document.createElement('a');
+        a.href = link.href;
+        a.textContent = link.textContent;
+        if (link.getAttribute('target')) { a.target = '_blank'; a.rel = 'noopener'; }
+        li.appendChild(a);
+      }
+      if (it.getAttribute('data-paid') === '1') {
+        var badge = document.createElement('span');
+        badge.className = 'paid';
+        badge.textContent = '有料';
+        li.appendChild(badge);
+      }
+      var d = document.createElement('span');
+      d.className = 'item-date';
+      d.textContent = it.getAttribute('data-date') || '';
+      li.appendChild(d);
+      flatList.appendChild(li);
+    });
+  }
+
+  q.addEventListener('input', render);
+  clearBtn.addEventListener('click', function () { q.value = ''; render(); q.focus(); });
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      chips.forEach(function (c) { c.classList.remove('is-active'); });
+      chip.classList.add('is-active');
+      activeCat = chip.getAttribute('data-cat');
+      render();
+    });
+  });
+  sortSel.addEventListener('change', render);
+  render();
+
+  var toTop = document.getElementById('to-top');
+  window.addEventListener('scroll', function () {
+    toTop.classList.toggle('show', window.scrollY > 600);
+  }, { passive: true });
+  toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+})();
+</script>
 </body>
 </html>
