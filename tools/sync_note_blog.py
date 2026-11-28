@@ -16,6 +16,10 @@ blog.html の「記事一覧グリッド」と「新着記事」セクション�
   それ以外は無料扱いで追加して summary の "paid_unverified" に新規タイトルを列挙する
   （呼び出し側が目視確認するための合図）。
 - 「人気記事」セクションは note の閲覧数ベースの手動キュレーションなので触らない。
+- blog.html を更新したときは、あわせて sitemap.xml の blog.html エントリの
+  <lastmod> を当日（Asia/Tokyo）へ更新する（sitemap.xml が無い・該当エントリが
+  無い場合は何もしない）。呼び出し側（cron）は blog.html と sitemap.xml を
+  セットで push すること。
 
 使い方:
   python3 sync_note_blog.py [--source-dir DIR] [--rss-file FILE] [--dry-run]
@@ -27,14 +31,18 @@ blog.html の「記事一覧グリッド」と「新着記事」セクション�
 import argparse
 import html
 import json
+import os
 import re
 import sys
 import urllib.request
 import xml.etree.ElementTree as ET
+from datetime import date, datetime
 from email.utils import parsedate_to_datetime
 
 RSS_URL = "https://note.com/brisk_zinnia5459/rss"
 NOTE_HOSTS = ("note.com/brisk_zinnia5459/n/",)
+SITE_BASE = "https://miraise-jp.github.io/miraise-site/"
+BLOG_PAGE_URL = SITE_BASE + "blog.html"
 
 # カテゴリ定義: id -> (表示名, サムネイルクラス)
 CATS = {
@@ -243,6 +251,43 @@ def rebuild_latest(page, records):
     return new_page
 
 
+def today_jst():
+    """Asia/Tokyo の当日を YYYY-MM-DD で返す（zoneinfo が無ければローカル日付）。"""
+    try:
+        from zoneinfo import ZoneInfo
+        return datetime.now(ZoneInfo("Asia/Tokyo")).date().isoformat()
+    except Exception:
+        return date.today().isoformat()
+
+
+def update_sitemap_lastmod(source_dir, page_url, date_str):
+    """sitemap.xml の page_url エントリの <lastmod> を date_str へ更新する。
+
+    sitemap.xml が無い・該当エントリが無い場合は何もせず False を返す。
+    実際にファイル内容が変わった場合のみ True を返す。
+    """
+    path = os.path.join(source_dir.rstrip("/"), "sitemap.xml")
+    if not os.path.exists(path):
+        return False
+    with open(path, encoding="utf-8") as f:
+        xml = f.read()
+    pat = re.compile(
+        r"(<url>\s*<loc>" + re.escape(page_url) + r"</loc>)(\s*<lastmod>)([^<]*)(</lastmod>)",
+    )
+    new_xml, n = pat.subn(lambda mo: mo.group(1) + mo.group(2) + date_str + mo.group(4), xml)
+    if n == 0:
+        # <lastmod> が無いエントリには </loc> の直後へ挿入する
+        pat2 = re.compile(r"(<url>\s*<loc>" + re.escape(page_url) + r"</loc>)")
+        new_xml, n = pat2.subn(lambda mo: mo.group(1) + f"\n    <lastmod>{date_str}</lastmod>", xml)
+        if n == 0:
+            return False
+    if new_xml == xml:
+        return False
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(new_xml)
+    return True
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--source-dir", default="/home/hatch/workspace/miraise-site")
@@ -311,14 +356,20 @@ def main():
             return 3
         changed = new_page != page
 
+    sitemap_updated = False
     if changed and not args.dry_run:
         with open(blog_path, "w", encoding="utf-8") as f:
             f.write(new_page)
+        try:
+            sitemap_updated = update_sitemap_lastmod(args.source_dir, BLOG_PAGE_URL, today_jst())
+        except Exception:
+            sitemap_updated = False
 
     print(json.dumps({
         "added": added,
         "paid_unverified": paid_unverified,
         "changed": changed,
+        "sitemap_lastmod_updated": sitemap_updated,
         "dry_run": args.dry_run,
         "note_articles_total": sum(1 for r in records.values() if r["is_note"]),
         "rss_items": len(rss_items),
