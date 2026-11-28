@@ -357,6 +357,7 @@ footer.site .disclosure { margin-top: 10px; font-size: 12.5px; }
 .th-gadget { background: linear-gradient(135deg, #4a4234, #8a7a58); }
 .th-behavior { background: linear-gradient(135deg, #54432e, #a08154); }
 .th-ai { background: linear-gradient(135deg, #1f2f2a, #33544a); }
+.th-misc { background: linear-gradient(135deg, #3a3f3b, #6d7268); }
 .vbody { display: block; padding: 12px 14px 14px; }
 .vtitle {
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
