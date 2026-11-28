@@ -255,3 +255,21 @@ footer.site .disclosure { margin-top: 10px; font-size: 12.5px; }
   header.site .wrap { flex-direction: column; align-items: flex-start; gap: 6px; }
   nav.main a { margin-left: 0; margin-right: 16px; }
 }
+
+/* ブログ：カテゴリ別一覧 */
+.cat-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 4px; }
+.cat-nav a {
+  background: var(--accent-soft); color: var(--ink); border-radius: 999px;
+  padding: 4px 14px; font-size: 14px;
+}
+.cat-nav a:hover { text-decoration: none; opacity: 0.85; }
+.cat-count { font-size: 13px; color: var(--muted); font-weight: 400; margin-left: 6px; }
+.note-list { list-style: none; margin: 0; padding: 0; }
+.note-list li { padding: 10px 2px; border-bottom: 1px solid var(--border); }
+.note-list a { color: var(--text); }
+.note-list a:hover { color: var(--ink); }
+.paid {
+  display: inline-block; margin-left: 10px; padding: 0 8px;
+  background: var(--ink); color: #fff; border-radius: 4px;
+  font-size: 12px; vertical-align: 2px;
+}
