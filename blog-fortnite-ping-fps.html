@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>フォートナイトのPing・FPSを改善する方法｜実測まとめ｜未来図MIRAise</title>
+<meta name="description" content="フォートナイトの「ラグい・カクつく」を、Ping・FPS・入力遅延に切り分けて改善するための実測記事まとめ。測定方法から原因別の対処まで、note記事11本を順番に案内します。">
+<meta property="og:title" content="フォートナイトのPing・FPSを改善する方法｜実測まとめ｜未来図MIRAise">
+<meta property="og:description" content="フォートナイトの「ラグい・カクつく」を、Ping・FPS・入力遅延に切り分けて改善するための実測記事まとめ。測定方法から原因別の対処まで、note記事11本を順番に案内します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://miraise-jp.github.io/miraise-site/blog-fortnite-ping-fps.html">
+<meta property="og:site_name" content="未来図MIRAise">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="フォートナイトのPing・FPSを改善する方法｜実測まとめ｜未来図MIRAise">
+<meta name="twitter:description" content="フォートナイトの「ラグい・カクつく」を、Ping・FPS・入力遅延に切り分けて改善するための実測記事まとめ。測定方法から原因別の対処まで、note記事11本を順番に案内します。">
+<link rel="stylesheet" href="style.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NKCHBR3D86"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  // 身内アクセスの印: ブラウザに保存し、集計から除外せず見分けるためのユーザープロパティ
+  (function(){
+    try {
+      var k = new URLSearchParams(location.search).get('mark');
+      if (k === 'vera-7f3k') localStorage.setItem('miraise_insider', 'vera');
+      if (k === 'mira-9q2x') localStorage.setItem('miraise_insider', 'mira');
+      if (k === 'off-5z8n') localStorage.removeItem('miraise_insider');
+      var v = localStorage.getItem('miraise_insider');
+      if (v) gtag('set', 'user_properties', { insider: v });
+    } catch (e) {}
+  })();
+
+  gtag('config', 'G-NKCHBR3D86');
+</script>
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zkoqw5dxo1");
+</script>
+<script type="text/javascript">
+  try {
+    var iv = localStorage.getItem('miraise_insider');
+    if (iv && window.clarity) clarity('set', 'insider', iv);
+  } catch (e) {}
+</script>
+<!-- 構造化データ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "フォートナイトのPing・FPSを改善する方法｜実測まとめ",
+  "description": "フォートナイトの「ラグい・カクつく」を、Ping・FPS・入力遅延に切り分けて改善するための実測記事まとめ。測定方法から原因別の対処まで、note記事11本を順番に案内します。",
+  "datePublished": "2026-11-30",
+  "inLanguage": "ja",
+  "mainEntityOfPage": "https://miraise-jp.github.io/miraise-site/blog-fortnite-ping-fps.html",
+  "author": {
+    "@type": "Organization",
+    "name": "未来図MIRAise",
+    "url": "https://miraise-jp.github.io/miraise-site/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "未来図MIRAise",
+    "url": "https://miraise-jp.github.io/miraise-site/"
+  }
+}
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="index.html">未来図MIRAise<small>ミライズ</small></a>
+    <nav class="main">
+      <a href="index.html">トップ</a>
+      <a href="blog.html">ブログ</a>
+      <a href="https://note.com/brisk_zinnia5459" target="_blank" rel="noopener">note</a>
+    </nav>
+  </div>
+</header>
+<main class="article-main">
+  <div class="wrap narrow">
+    <article class="post">
+      <h1>フォートナイトのPing・FPSを改善する方法｜実測まとめ</h1>
+      <p class="date">2026-11-30</p>
+
+      <p>フォートナイトの「ラグい・カクつく」は、Ping・FPS・入力遅延という、原因も対処も違う問題が混ざった言葉です。</p>
+      <p>このページは、実測して書いたnote記事11本を「まず測る→仕組みを知る→原因別に対処する」の順に並べた入口です。</p>
+      <p>回線やパーツを買い替える前に読むと、効かない買い物を避けられます。</p>
+
+      <h2>1. まず「正しく測る」ところから</h2>
+      <p>改善の前に、数字の測り方をそろえるのが先です。測り方がバラバラなままでは、対処のしかたもずれます。</p>
+
+      <h3><a href="https://note.com/brisk_zinnia5459/n/nd7292ac5d5eb" target="_blank" rel="noopener">FortniteのPingを正しく測定する方法｜ゲーム内表示と外部測定の違い</a></h3>
+      <p>Pingを判断する基準は、スピードテストの数字ではなくゲーム内の表示です。測定ツールごとに「測っている相手と経路」が違うため、数字の意味がそもそも異なります。外部測定は原因を切り分ける補助として使う、という使い分けを解説した記事です。</p>
+
+      <h3><a href="https://note.com/brisk_zinnia5459/n/n90529192ce60" target="_blank" rel="noopener">10Gbps回線でFortniteのPingを実測してみた｜東京サーバーで8〜12msになる理由</a></h3>
+      <p>10Gbps回線でも、東京サーバーのPing実測は約8〜12msで、0〜5msにはなりません。これは回線が悪いのではなく、Pingが帯域（運べるデータ量）では決まらないからです。測定条件つきで実測値を公開しています。</p>
+
+      <h2>2. Pingの仕組みを知る</h2>
+      <p>「速い回線＝低いPing」ではありません。仕組みを知ると、広告の数字に振り回されなくなります。</p>
+
+      <h3><a href="https://note.com/brisk_zinnia5459/n/ncbc76eca785c" target="_blank" rel="noopener">FortniteのPingは本当に回線で決まるのか？10Gbps回線でも撃ち負ける理由（無料ハブ版）</a></h3>
+      <p>通信速度とPingはまったく別の性能だ、という話を、Pingの仕組みから自宅ネットワークの診断方法まで通して解説した無料記事です。まず全体像をつかみたい方はここからどうぞ。</p>
+
+      <h3><a href="https://note.com/brisk_zinnia5459/n/n15841813c3a3" target="_blank" rel="noopener">FortniteのPingは本当に回線で決まるのか？10Gbps回線でも撃ち負ける理由（有料版）</a></h3>
+      <p>上の無料記事の深掘り版です。有料部分では「自宅の通信環境を自分で診断する方法」を具体的な手順で解説しています。</p>
+
+      <h2>3. Pingが低いのにラグい、の正体</h2>
+
+      <h3><a href="https://note.com/brisk_zinnia5459/n/n26d67abd4721" target="_blank" rel="noopener">FortniteのPingは低いのにラグい！パケットロスと通信の揺れを調べる方法</a></h3>
+      <p>Pingの表示は低いのにキャラがワープする、弾が当たらない気がする。その原因は平均値ではなく、パケットロスとジッター（通信の揺れ）という「安定性」の問題です。平均だけ見ていても見えてこないラグの調べ方をまとめています。</p>
+
+      <h2>4. 機材で変わること、変わらないこと</h2>
+
+      <h3><a href="https://note.com/brisk_zinnia5459/n/n6a6e45bd6a7d" target="_blank" rel="noopener">FortniteのPingはLANケーブルで変わる？Cat6・Cat6A・Cat7の違い</a></h3>
+      <p>結論から言うと、正常なケーブル同士なら規格を上げてもPingは変わりません。ケーブルは通信を「速くする部品」ではなく、速度を落とさず通す部品だからです。大事なのは規格の数字比べではなく、対応速度が足りているかとケーブルの状態です。</p>
+
+      <div class="cta">
+        <p>ここまでの内容を自分の環境で一通り点検できるように、全項目をチェックリスト化した有料記事を準備中です（診断→改善→検証の順に進める記録シート付き）。公開したら、ここからご案内します。</p>
+      </div>
+
+      <h2>5. カクつき・FPS低下の切り分け</h2>
+      <p>Pingに問題がないのに重い場合は、PC側の問題です。症状から原因を分ける順番が大事です。</p>
+
+      <h3><a href="https://note.com/brisk_zinnia5459/n/n43f758ab0c25" target="_blank" rel="noopener">Fortniteがカクつく原因は？FPS・Ping・入力遅延を切り分ける方法</a></h3>
+      <p>「カクつく」の中には、FPSの低下、Pingや回線の揺れ、入力遅延という3種類の問題が混ざっています。原因を取り違えると効かない買い物になるので、買い物の前に症状から切り分ける方法をまとめています。</p>
+
+      <h3><a href="https://note.com/brisk_zinnia5459/n/nda8501029f50" target="_blank" rel="noopener">Fortniteが重い・FPSが落ちる原因は熱？ゲーミングPCの温度を確認する方法</a></h3>
+      <p>CPUやGPUは温度が上がりすぎると、壊れないように自ら性能を落とします（サーマルスロットリング）。回線が速くてもPC側が熱で性能を落としていればゲームは重くなります。パーツを買う前に、無料でできる温度の測り方から。</p>
+
+      <h3><a href="https://note.com/brisk_zinnia5459/n/n9766e95ba167" target="_blank" rel="noopener">ロビーでGPU使用率41%→22%に下がった。原因はロビーのフレームレート上限120だった</a></h3>
+      <p>何もしていないロビー画面でGPUが41%も回っていた実例です。原因はロビーのフレームレート上限設定で、上限を見直すと使用率41%→22%、消費電力も42W→37Wに下がりました。設定ひとつで変わる無駄の見つけ方です。</p>
+
+      <h2>6. 入力遅延（Pingとは別の遅れ）</h2>
+
+      <h3><a href="https://note.com/brisk_zinnia5459/n/n5d0d185936a8" target="_blank" rel="noopener">FortniteのPADは有線と無線どちらが有利？入力遅延と接続方式の違い</a></h3>
+      <p>Pingが低くても操作がワンテンポ遅れることがあります。それは回線ではなく、手元のコントローラーから画面までの「入力遅延」かもしれません。有線・2.4GHz・Bluetoothでどれくらい差が出るのか、遅延を最小にしたいならどの接続方式か、を整理しています。</p>
+
+      <h2>7. あわせて：プレイ環境を整える</h2>
+
+      <h3><a href="https://note.com/brisk_zinnia5459/n/n5b0cacf470be" target="_blank" rel="noopener">Fortniteのプレイ動画をOBSで録画する方法｜画質とファイル容量の調整</a></h3>
+      <p>録画ファイルの容量は、ほぼビットレートで決まります。画質を上げるほど容量が膨らみ、気づけばドライブが満杯で「録れていなかった」という事故も起きます。長時間の録画でも破綻しない、画質と容量の調整の考え方です。</p>
+
+      <div class="cta">
+        <p>自分の環境を一通り点検できるチェックリスト形式の有料記事も準備中です。公開したら、ここからご案内します。</p>
+      </div>
+
+      <h2>このページで紹介した記事一覧</h2>
+      <p>Ping・回線編</p>
+      <ul>
+        <li><a href="https://note.com/brisk_zinnia5459/n/nd7292ac5d5eb" target="_blank" rel="noopener">FortniteのPingを正しく測定する方法｜ゲーム内表示と外部測定の違い</a></li>
+        <li><a href="https://note.com/brisk_zinnia5459/n/n90529192ce60" target="_blank" rel="noopener">10Gbps回線でFortniteのPingを実測してみた｜東京サーバーで8〜12msになる理由</a></li>
+        <li><a href="https://note.com/brisk_zinnia5459/n/ncbc76eca785c" target="_blank" rel="noopener">FortniteのPingは本当に回線で決まるのか？10Gbps回線でも撃ち負ける理由（無料ハブ版）</a></li>
+        <li><a href="https://note.com/brisk_zinnia5459/n/n15841813c3a3" target="_blank" rel="noopener">FortniteのPingは本当に回線で決まるのか？10Gbps回線でも撃ち負ける理由（有料版）</a></li>
+        <li><a href="https://note.com/brisk_zinnia5459/n/n26d67abd4721" target="_blank" rel="noopener">FortniteのPingは低いのにラグい！パケットロスと通信の揺れを調べる方法</a></li>
+        <li><a href="https://note.com/brisk_zinnia5459/n/n6a6e45bd6a7d" target="_blank" rel="noopener">FortniteのPingはLANケーブルで変わる？Cat6・Cat6A・Cat7の違い</a></li>
+      </ul>
+      <p>FPS・設定編</p>
+      <ul>
+        <li><a href="https://note.com/brisk_zinnia5459/n/n43f758ab0c25" target="_blank" rel="noopener">Fortniteがカクつく原因は？FPS・Ping・入力遅延を切り分ける方法</a></li>
+        <li><a href="https://note.com/brisk_zinnia5459/n/nda8501029f50" target="_blank" rel="noopener">Fortniteが重い・FPSが落ちる原因は熱？ゲーミングPCの温度を確認する方法</a></li>
+        <li><a href="https://note.com/brisk_zinnia5459/n/n9766e95ba167" target="_blank" rel="noopener">ロビーでGPU使用率41%→22%に下がった。原因はロビーのフレームレート上限120だった</a></li>
+        <li><a href="https://note.com/brisk_zinnia5459/n/n5d0d185936a8" target="_blank" rel="noopener">FortniteのPADは有線と無線どちらが有利？入力遅延と接続方式の違い</a></li>
+        <li><a href="https://note.com/brisk_zinnia5459/n/n5b0cacf470be" target="_blank" rel="noopener">Fortniteのプレイ動画をOBSで録画する方法｜画質とファイル容量の調整</a></li>
+      </ul>
+
+      <p><a href="blog.html">← ブログ一覧へ</a></p>
+    </article>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">未来図MIRAise（個人事業）<br>お仕事のご依頼・ご相談はココナラからお願いします。
+  <p class="disclosure">Amazonのアソシエイトとして、未来図MIRAiseは適格販売により収入を得ています。</p>
+  </div>
+</footer>
+</body>
+</html>
