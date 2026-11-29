@@ -21,6 +21,18 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 
+  // 身内アクセスの印: ブラウザに保存し、集計から除外せず見分けるためのユーザープロパティ
+  (function(){
+    try {
+      var k = new URLSearchParams(location.search).get('mark');
+      if (k === 'vera-7f3k') localStorage.setItem('miraise_insider', 'vera');
+      if (k === 'mira-9q2x') localStorage.setItem('miraise_insider', 'mira');
+      if (k === 'off-5z8n') localStorage.removeItem('miraise_insider');
+      var v = localStorage.getItem('miraise_insider');
+      if (v) gtag('set', 'user_properties', { insider: v });
+    } catch (e) {}
+  })();
+
   gtag('config', 'G-NKCHBR3D86');
 </script>
 <!-- Microsoft Clarity -->
@@ -30,6 +42,12 @@
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "zkoqw5dxo1");
+</script>
+<script type="text/javascript">
+  try {
+    var iv = localStorage.getItem('miraise_insider');
+    if (iv && window.clarity) clarity('set', 'insider', iv);
+  } catch (e) {}
 </script>
 <!-- 構造化データ -->
 <script type="application/ld+json">
