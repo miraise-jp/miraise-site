@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ブログ｜未来図MIRAise</title>
-<meta name="description" content="未来図MIRAiseのブログとnote記事一覧。カードをタップするとnoteで読めます。キーワード検索・カテゴリ絞り込み・新着・人気ランキングに対応。">
+<meta name="description" content="未来図MIRAiseのブログ記事とnote記事一覧。タブで分けて紹介しています。キーワード検索・カテゴリ絞り込み・新着・人気ランキングに対応。">
 <meta property="og:title" content="ブログ｜未来図MIRAise">
-<meta property="og:description" content="未来図MIRAiseのブログとnote記事一覧。カードをタップするとnoteで読めます。キーワード検索・カテゴリ絞り込み・新着・人気ランキングに対応。">
+<meta property="og:description" content="未来図MIRAiseのブログ記事とnote記事一覧。タブで分けて紹介しています。キーワード検索・カテゴリ絞り込み・新着・人気ランキングに対応。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://miraise-jp.github.io/miraise-site/blog.html">
 <meta property="og:site_name" content="未来図MIRAise">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="ブログ｜未来図MIRAise">
-<meta name="twitter:description" content="未来図MIRAiseのブログとnote記事一覧。カードをタップするとnoteで読めます。キーワード検索・カテゴリ絞り込み・新着・人気ランキングに対応。">
+<meta name="twitter:description" content="未来図MIRAiseのブログ記事とnote記事一覧。タブで分けて紹介しています。キーワード検索・カテゴリ絞り込み・新着・人気ランキングに対応。">
 <link rel="stylesheet" href="style.css">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NKCHBR3D86"></script>
@@ -56,7 +56,7 @@
   "@type": "Blog",
   "name": "ブログ｜未来図MIRAise",
   "url": "https://miraise-jp.github.io/miraise-site/blog.html",
-  "description": "未来図MIRAiseのブログとnote記事一覧。カードをタップするとnoteで読めます。キーワード検索・カテゴリ絞り込み・新着・人気ランキングに対応。",
+  "description": "未来図MIRAiseのブログ記事とnote記事一覧。タブで分けて紹介しています。キーワード検索・カテゴリ絞り込み・新着・人気ランキングに対応。",
   "inLanguage": "ja",
   "publisher": {
     "@type": "Organization",
@@ -80,7 +80,12 @@
 <main>
   <div class="wrap">
     <h1 class="page-title">ブログ</h1>
-    <p>カードをタップすると、noteの記事が開きます。検索やカテゴリで絞り込めます。</p>
+    <p>noteの記事と、このサイトのブログ記事を、タブで分けて紹介しています。検索やカテゴリで絞り込めます。</p>
+
+    <div class="src-tabs" role="tablist" aria-label="記事の種類で切り替え">
+      <button type="button" class="src-tab is-active" data-src="note" role="tab" aria-selected="true">note記事</button>
+      <button type="button" class="src-tab" data-src="blog" role="tab" aria-selected="false">ブログ記事</button>
+    </div>
 
     <div class="toolbar" role="search">
       <div class="search-row">
@@ -337,8 +342,14 @@
   var items = Array.prototype.slice.call(document.querySelectorAll('.article-item'));
   var originalOrder = items.slice();
   var activeCat = 'all';
+  var srcTabs = Array.prototype.slice.call(document.querySelectorAll('.src-tab'));
+  var activeSrc = 'note';
+  function srcOf(item) {
+    return (item.getAttribute('href') || '').indexOf('note.com/') !== -1 ? 'note' : 'blog';
+  }
 
   function matches(item) {
+    if (srcOf(item) !== activeSrc) return false;
     var text = (item.getAttribute('data-title') || '').toLowerCase();
     var kw = q.value.trim().toLowerCase();
     if (kw && text.indexOf(kw) === -1) return false;
@@ -349,8 +360,9 @@
 
   function render() {
     var filtering = q.value.trim() !== '' || activeCat !== 'all';
-    latestSec.style.display = filtering ? 'none' : '';
-    popularSec.style.display = filtering ? 'none' : '';
+    var showSec = activeSrc === 'note' && !filtering;
+    latestSec.style.display = showSec ? '' : 'none';
+    popularSec.style.display = showSec ? '' : 'none';
     var mode = sortSel.value;
     var ordered = items.slice();
     if (mode === 'new') {
@@ -367,7 +379,9 @@
       if (show) hit++;
       grid.appendChild(it);
     });
-    count.textContent = '全' + items.length + '件中 ' + hit + '件';
+    var tabTotal = 0;
+    items.forEach(function (it) { if (srcOf(it) === activeSrc) tabTotal++; });
+    count.textContent = '全' + tabTotal + '件中 ' + hit + '件';
     emptyMsg.hidden = hit !== 0;
   }
 
@@ -382,6 +396,35 @@
     });
   });
   sortSel.addEventListener('change', render);
+
+  var noteCount = 0;
+  items.forEach(function (it) { if (srcOf(it) === 'note') noteCount++; });
+  srcTabs.forEach(function (tab) {
+    var s = tab.getAttribute('data-src');
+    tab.textContent = (s === 'note' ? 'note記事' : 'ブログ記事') + '（' + (s === 'note' ? noteCount : items.length - noteCount) + '）';
+    tab.addEventListener('click', function () {
+      srcTabs.forEach(function (t) { t.classList.remove('is-active'); t.setAttribute('aria-selected', 'false'); });
+      tab.classList.add('is-active');
+      tab.setAttribute('aria-selected', 'true');
+      activeSrc = s;
+      render();
+    });
+  });
+  items.forEach(function (it) {
+    var body = it.querySelector('.vbody');
+    if (!body) return;
+    var isNote = srcOf(it) === 'note';
+    var label = document.createElement('span');
+    label.className = 'src-label ' + (isNote ? 'src-note' : 'src-blog');
+    label.textContent = isNote ? 'noteで読む →' : 'このサイトで読む →';
+    body.appendChild(label);
+  });
+  Array.prototype.slice.call(document.querySelectorAll('.vcard.mini .vbody')).forEach(function (body) {
+    var label = document.createElement('span');
+    label.className = 'src-label src-note';
+    label.textContent = 'noteで読む →';
+    body.appendChild(label);
+  });
   render();
 
   var toTop = document.getElementById('to-top');
