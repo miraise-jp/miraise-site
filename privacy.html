@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>プライバシーポリシー｜未来図MIRAise</title>
+<meta name="description" content="未来図MIRAiseのプライバシーポリシーです。アクセス解析ツール（GA4・Microsoft Clarity）、広告・アフィリエイト、お預かりしたデータの取り扱いについてまとめています。">
+<meta property="og:title" content="プライバシーポリシー｜未来図MIRAise">
+<meta property="og:description" content="未来図MIRAiseのプライバシーポリシーです。アクセス解析ツール（GA4・Microsoft Clarity）、広告・アフィリエイト、お預かりしたデータの取り扱いについてまとめています。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://miraise-jp.github.io/miraise-site/privacy.html">
+<meta property="og:site_name" content="未来図MIRAise">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="プライバシーポリシー｜未来図MIRAise">
+<meta name="twitter:description" content="未来図MIRAiseのプライバシーポリシーです。アクセス解析ツール（GA4・Microsoft Clarity）、広告・アフィリエイト、お預かりしたデータの取り扱いについてまとめています。">
+<link rel="stylesheet" href="style.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NKCHBR3D86"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  // 身内アクセスの印: ブラウザに保存し、集計から除外せず見分けるためのユーザープロパティ
+  (function(){
+    try {
+      var k = new URLSearchParams(location.search).get('mark');
+      if (k === 'vera-7f3k') localStorage.setItem('miraise_insider', 'vera');
+      if (k === 'mira-9q2x') localStorage.setItem('miraise_insider', 'mira');
+      if (k === 'off-5z8n') localStorage.removeItem('miraise_insider');
+      var v = localStorage.getItem('miraise_insider');
+      if (v) gtag('set', 'user_properties', { insider: v });
+    } catch (e) {}
+  })();
+
+  gtag('config', 'G-NKCHBR3D86');
+</script>
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zkoqw5dxo1");
+</script>
+<script type="text/javascript">
+  try {
+    var iv = localStorage.getItem('miraise_insider');
+    if (iv && window.clarity) clarity('set', 'insider', iv);
+  } catch (e) {}
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="index.html">未来図MIRAise<small>ミライズ</small></a>
+    <nav class="main">
+      <a href="index.html">トップ</a>
+      <a href="blog.html">ブログ</a>
+      <a href="https://note.com/brisk_zinnia5459" target="_blank" rel="noopener">note</a>
+    </nav>
+  </div>
+</header>
+<main class="article-main">
+  <div class="wrap narrow">
+    <article class="post">
+      <h1>プライバシーポリシー</h1>
+      <p class="date">制定日：2026-12-01</p>
+
+      <h2>アクセス解析ツールについて</h2>
+      <p>このサイトでは、アクセス状況の把握と改善のために、次の解析ツールを使用しています。これらはCookie等を用いて閲覧情報を収集しますが、個人を特定する目的では使用しません。</p>
+      <ul>
+        <li>Google アナリティクス（GA4）：Google LLCが提供するアクセス解析サービスです。収集される情報の取り扱いは、<a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener">Googleのプライバシーポリシー</a>をご確認ください</li>
+        <li>Microsoft Clarity：Microsoftが提供する行動分析サービスです。取り扱いは<a href="https://privacy.microsoft.com/ja-jp/privacystatement" target="_blank" rel="noopener">Microsoftのプライバシーに関する声明</a>をご確認ください</li>
+      </ul>
+      <p>また、運営関係者のアクセスを集計上で見分けるため、特定のURLを開いた場合に、その印をブラウザのlocalStorageに保存することがあります。この印はアクセスの判別だけに使い、第三者へ提供することはありません。</p>
+
+      <h2>広告・アフィリエイトについて</h2>
+      <p>このサイトは、Amazonアソシエイト・プログラム、A8.netなどのアフィリエイトプログラムに参加しています。記事内のリンクを経由して商品やサービスを購入された場合、運営者に紹介料が支払われることがあります。リンク先のサイトで入力された個人情報は、それぞれの事業者のプライバシーポリシーに基づいて取り扱われます。</p>
+
+      <h2>お預かりしたデータの取り扱い（受注業務）</h2>
+      <ul>
+        <li>お仕事のファイルのやり取りは、原則としてココナラ内のみで行い、外部ストレージには置きません</li>
+        <li>お預かりした音声・動画・文書などのデータは、納品完了後30日以内に削除します</li>
+        <li>ご本人の同意なく、第三者へ提供することはありません</li>
+      </ul>
+
+      <h2>本ポリシーの変更</h2>
+      <p>本ポリシーの内容は、必要に応じて予告なく変更することがあります。変更後の内容は、このページに掲載した時点で効力を持ちます。</p>
+
+      <p><a href="index.html">← トップへ</a></p>
+    </article>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">未来図MIRAise（個人事業）<br>お仕事のご依頼・ご相談はココナラからお願いします。
+  <p class="foot-nav"><a href="about.html">運営者情報</a> ｜ <a href="privacy.html">プライバシーポリシー</a> ｜ <a href="policy.html">広告方針・免責事項</a></p>
+  <p class="disclosure">Amazonのアソシエイトとして、未来図MIRAiseは適格販売により収入を得ています。</p>
+  </div>
+</footer>
+</body>
+</html>

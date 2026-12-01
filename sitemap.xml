@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://miraise-jp.github.io/miraise-site/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://miraise-jp.github.io/miraise-site/blog.html</loc>
@@ -18,10 +18,22 @@
   </url>
   <url>
     <loc>https://miraise-jp.github.io/miraise-site/blog-koteihi-check.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://miraise-jp.github.io/miraise-site/blog-fortnite-ping-fps.html</loc>
     <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://miraise-jp.github.io/miraise-site/about.html</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://miraise-jp.github.io/miraise-site/privacy.html</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://miraise-jp.github.io/miraise-site/policy.html</loc>
+    <lastmod>2026-12-01</lastmod>
   </url>
 </urlset>

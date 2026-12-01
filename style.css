@@ -241,6 +241,7 @@ footer.site {
   text-align: center;
 }
 footer.site .disclosure { margin-top: 10px; font-size: 12.5px; }
+footer.site .foot-nav { margin-top: 12px; }
 
 @media (max-width: 720px) {
   .hero { flex-direction: column; align-items: stretch; gap: 24px; padding-top: 40px; }
