@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>公衆Wi-FiでVPNは必要か｜できること・できないことを正直に整理する｜未来図MIRAise</title>
+<meta name="description" content="公衆Wi-Fiのリスク（盗聴・なりすましアクセスポイント・同一ネットワーク内の覗き見）と、VPNで防げること・防げないことを切り分けて整理。ゲームのPing改善とは別物である点も正直に書きます。">
+<meta property="og:title" content="公衆Wi-FiでVPNは必要か｜できること・できないことを正直に整理する｜未来図MIRAise">
+<meta property="og:description" content="公衆Wi-Fiのリスク（盗聴・なりすましアクセスポイント・同一ネットワーク内の覗き見）と、VPNで防げること・防げないことを切り分けて整理。ゲームのPing改善とは別物である点も正直に書きます。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://miraise-jp.github.io/miraise-site/blog-vpn-public-wifi.html">
+<meta property="og:site_name" content="未来図MIRAise">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="公衆Wi-FiでVPNは必要か｜できること・できないことを正直に整理する｜未来図MIRAise">
+<meta name="twitter:description" content="公衆Wi-Fiのリスク（盗聴・なりすましアクセスポイント・同一ネットワーク内の覗き見）と、VPNで防げること・防げないことを切り分けて整理。ゲームのPing改善とは別物である点も正直に書きます。">
+<link rel="stylesheet" href="style.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NKCHBR3D86"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  // 身内アクセスの印: ブラウザに保存し、集計から除外せず見分けるためのユーザープロパティ
+  (function(){
+    try {
+      var k = new URLSearchParams(location.search).get('mark');
+      if (k === 'vera-7f3k') localStorage.setItem('miraise_insider', 'vera');
+      if (k === 'mira-9q2x') localStorage.setItem('miraise_insider', 'mira');
+      if (k === 'off-5z8n') localStorage.removeItem('miraise_insider');
+      var v = localStorage.getItem('miraise_insider');
+      if (v) gtag('set', 'user_properties', { insider: v });
+    } catch (e) {}
+  })();
+
+  gtag('config', 'G-NKCHBR3D86');
+</script>
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zkoqw5dxo1");
+</script>
+<script type="text/javascript">
+  try {
+    var iv = localStorage.getItem('miraise_insider');
+    if (iv && window.clarity) clarity('set', 'insider', iv);
+  } catch (e) {}
+</script>
+<!-- 構造化データ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "公衆Wi-FiでVPNは必要か｜できること・できないことを正直に整理する",
+  "description": "公衆Wi-Fiのリスク（盗聴・なりすましアクセスポイント・同一ネットワーク内の覗き見）と、VPNで防げること・防げないことを切り分けて整理。ゲームのPing改善とは別物である点も正直に書きます。",
+  "datePublished": "2026-12-02",
+  "inLanguage": "ja",
+  "mainEntityOfPage": "https://miraise-jp.github.io/miraise-site/blog-vpn-public-wifi.html",
+  "author": {
+    "@type": "Organization",
+    "name": "未来図MIRAise",
+    "url": "https://miraise-jp.github.io/miraise-site/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "未来図MIRAise",
+    "url": "https://miraise-jp.github.io/miraise-site/"
+  }
+}
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="index.html">未来図MIRAise<small>ミライズ</small></a>
+    <nav class="main">
+      <a href="index.html">トップ</a>
+      <a href="blog.html">ブログ</a>
+      <a href="https://note.com/brisk_zinnia5459" target="_blank" rel="noopener">note</a>
+    </nav>
+  </div>
+</header>
+<main class="article-main">
+  <div class="wrap narrow">
+    <article class="post">
+      <h1>公衆Wi-FiでVPNは必要か｜できること・できないことを正直に整理する</h1>
+      <p class="date">2026-12-02 公開</p>
+      <p style="font-size:.85em;opacity:.75;">※本記事にはプロモーションが含まれます。本記事のアフィリエイトリンクから申し込みがあった場合、筆者に報酬が支払われることがあります。なお、本記事で紹介するVPNサービスは、いずれも筆者自身が契約・使用しているものではありません。各社の公開情報をもとにした「調査ベース」の紹介です。「使ってみた感想」ではなく、仕組みと確認項目の整理としてお読みください。</p>
+
+      <h2>「無料Wi-Fiなら、とりあえずVPN」は本当か</h2>
+      <p>カフェや駅、ホテルなどで使える公衆Wi-Fi。便利な一方で、「公衆Wi-Fiを使うならVPNを入れるべき」という話もよく聞きます。ただ、VPNが具体的に何を防いで、何を防げないのかまで説明されていることは意外と少なく、「入れておけば安全」という空気だけが先行しがちです。</p>
+      <p>この記事では、公衆Wi-Fiのリスクの正体と、VPNで防げること・防げないことを切り分けて整理します。結論を先に言えば、VPNは「公衆Wi-Fiでの通信の盗み見」に対しては有効な対策ですが、ネット上の危険全般を防ぐ万能の盾ではありません。何に効いて何に効かないかを知ったうえで、必要かどうかを判断するのが大事です。</p>
+
+      <h2>結論：効く場面は限られるが、その場面では意味がある</h2>
+      <p>先に全体像をまとめます。</p>
+      <ul>
+        <li>VPNが効くのは、「通信の途中を第三者に覗かれる」タイプのリスク。公衆Wi-Fi特有の盗聴や覗き見には効果があります</li>
+        <li>VPNが効かないのは、フィッシングサイト、マルウェア、ログイン先サービスの情報漏洩など、「通信の途中」以外で起きる問題です</li>
+        <li>したがって「公衆Wi-Fiで大事なアカウントにログインする機会が多い人」には検討する価値があり、「自宅の回線しか使わない人」には優先度が下がります</li>
+        <li>そして大事な切り分けとして、VPNはゲームのPingを改善する道具ではありません。この点は後半で正直に書きます</li>
+      </ul>
+
+      <h2>まず仕組みから：公衆Wi-Fiの何が危ないのか</h2>
+      <p>リスクは大きく3つあります。</p>
+      <h3>1. 通信の盗聴</h3>
+      <p>暗号化されていない（鍵マークのない）公衆Wi-Fiでは、通信内容がそのまま電波に乗ります。近くにいる第三者が専用の道具を使えば、やり取りを傍受できてしまう可能性があります。最近は多くのサイトがHTTPSで暗号化されるようになりましたが、それでも「どのサイトに接続したか」といった情報や、暗号化されていない通信は狙われ得ます。</p>
+      <h3>2. なりすましアクセスポイント</h3>
+      <p>「Free_WiFi」など、本物そっくりの名前の偽アクセスポイントを立てる手口です。うっかり接続すると、その先の通信はすべて偽の設置者の設備を通ることになります。公式のWi-Fiかどうか、名前だけで見分けるのは困難です。</p>
+      <h3>3. 同じネットワーク内の覗き見</h3>
+      <p>同じWi-Fiに接続している端末同士で、共有設定の甘いパソコンや機器が見えてしまうケースです。自宅と違って「誰が同じネットワークにいるか分からない」のが公衆Wi-Fiの前提条件になります。</p>
+
+      <h2>VPNの仕組み：接続区間の通信を丸ごと暗号化する</h2>
+      <p>VPN（Virtual Private Network）は、自分の端末からVPN事業者のサーバーまでの間に「暗号化されたトンネル」を作る仕組みです。公衆Wi-Fiの区間を通る通信はすべて暗号化されるため、盗聴されても中身は読めません。なりすましアクセスポイントに接続してしまった場合でも、トンネルの中身までは覗けない、というのが基本的な効き方です。</p>
+      <p>イメージとしては、「郵便はがき」を「封筒に入れて送る」ようにする道具です。ただし、封筒が守るのは「配達の途中の区間」だけだ、という点が次に説明する限界につながります。</p>
+
+      <h2>VPNで防げること</h2>
+      <ul>
+        <li>公衆Wi-Fi上での通信内容の盗聴（暗号化されていない通信も含め、トンネル内は保護されます）</li>
+        <li>なりすましアクセスポイント経由での通信内容の覗き見</li>
+        <li>同じネットワークにいる第三者からの、通信内容への干渉</li>
+      </ul>
+      <p>つまり、「公衆の場で、知らない人たちと回線を共有しながら通信する」ことへの対策としては、筋の通った道具です。外出先で仕事のメールや大事なアカウントを扱う人ほど、意味が大きくなります。</p>
+
+      <h2>VPNで防げないこと</h2>
+      <p>ここが一番大事なところです。VPNは次のような問題には効きません。</p>
+      <ul>
+        <li><strong>フィッシングサイト</strong>：偽のログインページに自分でIDとパスワードを入力してしまえば、VPNを通っていてもそのまま相手に渡ります。封筒で送っても、宛先が詐欺師なら意味がないのと同じです</li>
+        <li><strong>マルウェア（ウイルス）</strong>：怪しいファイルを開いたり、感染したソフトを入れたりする経路は、通信の暗号化とは無関係です。対策はセキュリティソフトやOSの更新が本筋です</li>
+        <li><strong>ログイン先サービス側の情報漏洩</strong>：利用しているサービス自体が攻撃されて情報が漏れた場合、利用者側のVPNでは防ぎようがありません</li>
+        <li><strong>アカウントの使い回しによる被害</strong>：漏洩したパスワードを他のサービスで使い回していれば、公衆Wi-Fiを使っていなくても被害に遭います。二段階認証とパスワードの使い分けが先です</li>
+      </ul>
+      <p>「VPNを入れたから安全」と思い込むと、かえってこうした基本の対策がおろそかになりかねません。VPNは対策の一つであって、全部ではありません。</p>
+
+      <h2>ゲーム用途とは切り分ける：VPNはPingを改善する道具ではない</h2>
+      <p>私の他の記事はフォートナイトなどゲームの通信環境がテーマなので、ここは正直に切り分けておきます。</p>
+      <p><strong>VPNは、原則としてPing（応答速度）を改善する道具ではありません。</strong> VPNを使うと通信は一度VPNサーバーを経由するため、経路が伸びて、通常はPingが増える方向に働きます。「VPNでラグが直る」という売り文句を見かけても、それは通信の保護とは別の話であり、少なくとも私の環境感覚では逆が普通です。</p>
+      <p>ゲームのPingを何とかしたいなら、まず測定と切り分け（回線・宅内機器・設定のどこが原因か）が先です。その手順は末尾の関連記事にまとめています。VPNは「外出先の公衆Wi-Fiを安全に使うための道具」として選び、ゲームの速度改善とは分けて考えてください。</p>
+
+      <h2>VPNを選ぶときの確認点</h2>
+      <p>導入を検討する場合、広告の印象ではなく、次の項目を公式ページで確認することをおすすめします。</p>
+      <ul>
+        <li><strong>料金体系</strong>：月額換算の安さが「長期プランの一括払い」前提になっていないか。更新時の料金（初回割引と通常価格の差）</li>
+        <li><strong>解約・返金条件</strong>：返金保証の有無と日数、解約手続きの方法</li>
+        <li><strong>お試しの仕組み</strong>：無料・低額のお試しがある場合、お試し後に自動で有料契約へ移行するのかどうか</li>
+        <li><strong>対応機器</strong>：スマホ・パソコンなど、自分が公衆Wi-Fiで使う端末に対応しているか。同時接続できる台数</li>
+        <li><strong>運営とサポート</strong>：日本語サポートの有無、運営会社の情報が公開されているか</li>
+      </ul>
+
+      <h2>今回紹介する2つのサービス（調査ベース）</h2>
+      <p>上記の確認点を踏まえて、タイプの違う2つを紹介します。並びは報酬順ではなく、「導入の入口が軽い順」です。どちらも私は未使用ですので、使用感ではなく公開情報の整理として書きます。最終判断は、各公式ページで最新の条件を確認してからにしてください。</p>
+      <h3>スイカVPN</h3>
+      <p>日本の運営によるVPNサービスです。特徴は入口の軽さで、100円のお試しが用意されています。合わなければ30日以内の無料キャンセルが可能と案内されています。</p>
+      <p>注意点として、お試しの後に自動課金へ移行するかどうかは、申し込み時点で広告主サイトの条件を必ず確認してください。「お試しで終わらせるつもりだったのに課金されていた」という失敗は、この種のサービスで一番多いパターンです。カレンダーに解約期限を入れておくくらいの慎重さをおすすめします。</p>
+      <p>申込条件は公式サイトで確認してください。</p>
+      <h3>NordVPN</h3>
+      <p>世界規模で展開している大手VPNサービスです。サーバー設置国や対応機器の幅広さが売りで、長期プランを中心とした料金体系になっています。</p>
+      <p>確認してほしいのは、初回割引後の更新料金と、返金保証の条件（日数と対象プラン）です。大手だから安心、ではなく、数字と条件で判断してください。公衆Wi-Fi対策として使うなら、スマホとパソコンの両方で使えるか、同時接続台数が足りるかも見ておくポイントです。</p>
+      <p><a href="https://px.a8.net/svt/ejp?a8mat=4BGR92+F6JZNM+3YFI+674EQ" target="_blank" rel="sponsored nofollow noopener">NordVPNの料金とプランを見る</a></p>
+
+      <h2>まとめ：VPNは「区間の守り」。過信せず、場面で判断する</h2>
+      <ul>
+        <li>公衆Wi-Fiのリスクは、盗聴・なりすましアクセスポイント・同一ネットワーク内の覗き見。この「通信の途中」のリスクにはVPNが効きます</li>
+        <li>フィッシング、マルウェア、サービス側の漏洩はVPNでは防げません。二段階認証やパスワードの使い分けなど、基本の対策が先です</li>
+        <li>VPNはゲームのPingを改善する道具ではありません。速度の問題は測定と切り分けから</li>
+        <li>選ぶときは、料金体系・返金条件・お試し後の自動移行の有無を公式ページで確認する</li>
+      </ul>
+      <p>外出先で公衆Wi-Fiを使う機会が多く、その場で大事なアカウントに触ることがあるなら、VPNは検討に値します。逆に、自宅の回線が中心なら、優先順位は高くありません。「完全な安全」を売る道具は存在しないので、できることとできないことを分けて理解したうえで、自分の使い方に合うかどうかで判断してください。</p>
+
+      <h2>関連記事</h2>
+      <ul>
+        <li><a href="https://note.com/brisk_zinnia5459/n/nd7292ac5d5eb" target="_blank" rel="noopener">FortniteのPingを正しく測定する方法｜ゲーム内表示と外部測定の違い</a></li>
+        <li><a href="blog-fortnite-ping-fps.html">フォートナイトのPing・FPSを改善する方法｜実測まとめ（パケットロスと通信の揺れの調べ方を含む）</a></li>
+        <li><a href="blog-10giga-compare.html">10ギガ光回線を比較するときの正しい判断手順｜「月額の安さ」と「最大○万円」に惑わされないために</a></li>
+      </ul>
+      <p>この記事はnoteでも公開しています：<a href="https://note.com/brisk_zinnia5459/n/n94a8fbbf2017" target="_blank" rel="noopener">公衆Wi-FiでVPNは必要か（note版）</a></p>
+      <p style="font-size:.85em;opacity:.75;">※本記事の内容は2026年11月時点の公開情報をもとにしています。料金・条件は変更されることがあるため、申し込み前に各サービスの公式ページで最新の情報をご確認ください。</p>
+
+      <p><a href="blog.html">← ブログ一覧へ</a></p>
+    </article>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">未来図MIRAise（個人事業）<br>お仕事のご依頼・ご相談はココナラからお願いします。
+  <p class="foot-nav"><a href="about.html">運営者情報</a> ｜ <a href="privacy.html">プライバシーポリシー</a> ｜ <a href="policy.html">広告方針・免責事項</a></p>
+  <p class="disclosure">Amazonのアソシエイトとして、未来図MIRAiseは適格販売により収入を得ています。</p>
+  </div>
+</footer>
+</body>
+</html>
