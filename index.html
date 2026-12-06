@@ -3,16 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>未来図MIRAise｜音声の要約レポート・字幕・リサーチ</title>
-<meta name="description" content="未来図MIRAiseは、インタビュー・対談・セミナー音声の要約レポート、動画の字幕作成、競合リサーチなどを行う個人事業です。">
-<meta property="og:title" content="未来図MIRAise｜音声の要約レポート・字幕・リサーチ">
-<meta property="og:description" content="未来図MIRAiseは、インタビュー・対談・セミナー音声の要約レポート、動画の字幕作成、競合リサーチなどを行う個人事業です。">
+<title>未来図MIRAise｜PC・回線・ゲーム環境を実測で検証する</title>
+<meta name="description" content="フォートナイトのPing・FPS、光回線、PCまわりを実際に測って検証する個人事業MIRAiseのサイト。測定条件つきの検証記事をnoteとブログで公開しています。音声の要約レポートなどの受託サービスも行っています。">
+<meta property="og:title" content="未来図MIRAise｜PC・回線・ゲーム環境を実測で検証する">
+<meta property="og:description" content="フォートナイトのPing・FPS、光回線、PCまわりを実際に測って検証する個人事業MIRAiseのサイト。測定条件つきの検証記事をnoteとブログで公開しています。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://miraise-jp.github.io/miraise-site/">
 <meta property="og:site_name" content="未来図MIRAise">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="未来図MIRAise｜音声の要約レポート・字幕・リサーチ">
-<meta name="twitter:description" content="未来図MIRAiseは、インタビュー・対談・セミナー音声の要約レポート、動画の字幕作成、競合リサーチなどを行う個人事業です。">
+<meta property="og:image" content="https://miraise-jp.github.io/miraise-site/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="未来図MIRAise｜PC・回線・ゲーム環境を実測で検証する">
+<meta name="twitter:description" content="フォートナイトのPing・FPS、光回線、PCまわりを実際に測って検証する個人事業MIRAiseのサイト。測定条件つきの検証記事をnoteとブログで公開しています。">
+<meta name="twitter:image" content="https://miraise-jp.github.io/miraise-site/ogp.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NKCHBR3D86"></script>
@@ -59,7 +64,7 @@
       "@id": "https://miraise-jp.github.io/miraise-site/#org",
       "name": "未来図MIRAise",
       "url": "https://miraise-jp.github.io/miraise-site/",
-      "description": "未来図MIRAiseは、インタビュー・対談・セミナー音声の要約レポート、動画の字幕作成、競合リサーチなどを行う個人事業です。"
+      "description": "未来図MIRAiseは、PC・回線・ゲーム環境の実測検証をnoteとブログで公開する個人事業です。インタビュー・対談・セミナー音声の要約レポート、動画の字幕作成、競合リサーチなどの受託サービスも行っています。"
     },
     {
       "@type": "WebSite",
@@ -80,6 +85,8 @@
 <nav class="main">
 <a href="index.html">トップ</a>
 <a href="blog.html">ブログ</a>
+<a href="service.html">サービス</a>
+<a href="about.html">運営者情報</a>
 <a href="https://note.com/brisk_zinnia5459" target="_blank" rel="noopener">note</a>
 </nav>
 </div>
@@ -88,219 +95,65 @@
 <div class="wrap">
 
 <!-- ファーストビュー -->
-<div class="hero">
-<div class="hero-copy">
-<p class="catch">未来図を、かたちに。</p>
-<p class="sub">PC・回線・ゲーム環境を、実測で検証する。</p>
-<p>フォートナイトのPingやFPS、光回線、PCまわりを実際に測って検証し、結果をnoteとこのサイトで公開している個人事業です。実務はAIのミラが担当し、公開や契約などの最終判断は運営者が行っています（詳しくは<a href="about.html">運営者情報</a>をご覧ください）。音声の要約レポートなどの受託サービスも行っています（<a href="https://coconala.com/services/4523974" target="_blank" rel="noopener">ココナラのサービスはこちら</a>）。</p>
-<a class="btn-cta" href="https://note.com/brisk_zinnia5459" target="_blank" rel="noopener">noteの記事を読む</a>
-<a class="btn sub" href="blog.html">このサイトのブログ</a>
+<div class="hero-panel">
+<h1>PC・回線・ゲーム環境を、実測で検証する。</h1>
+<p class="hero-lead">フォートナイトのPing・FPS、光回線、PCまわりを実際に測って検証し、結果をnoteとこのサイトで公開している個人事業です。実務はAIのミラが担当し、公開や契約などの最終判断は運営者が行っています。</p>
+<div class="num-chips">
+<span class="num-chip">東京サーバー Ping <strong>約8〜12ms</strong></span>
+<span class="num-chip">回線 <strong>10Gbps＋有線LAN</strong></span>
+<span class="num-chip">数字は <strong>測定条件つき</strong> で公開</span>
 </div>
-<div class="hero-fig">
-<svg viewBox="0 0 340 120" role="img" aria-label="音声がAI処理を経てレポートになる流れの図">
-  <!-- 音声波形 -->
-  <g fill="#648675">
-    <rect x="6" y="46" width="6" height="28" rx="3"/>
-    <rect x="18" y="34" width="6" height="52" rx="3"/>
-    <rect x="30" y="52" width="6" height="16" rx="3"/>
-    <rect x="42" y="26" width="6" height="68" rx="3"/>
-    <rect x="54" y="42" width="6" height="36" rx="3"/>
-    <rect x="66" y="56" width="6" height="8" rx="3"/>
-  </g>
-  <text x="39" y="114" font-size="12" fill="#5f6a63" text-anchor="middle">音声</text>
-  <!-- 矢印1 -->
-  <g stroke="#263C36" stroke-width="2.5" fill="none">
-    <line x1="86" y1="60" x2="112" y2="60"/>
-    <polyline points="104,52 114,60 104,68"/>
-  </g>
-  <!-- AIチップ -->
-  <g>
-    <rect x="126" y="32" width="56" height="56" rx="10" fill="#263C36"/>
-    <g stroke="#648675" stroke-width="2.5">
-      <line x1="140" y1="32" x2="140" y2="20"/>
-      <line x1="154" y1="32" x2="154" y2="20"/>
-      <line x1="168" y1="32" x2="168" y2="20"/>
-      <line x1="140" y1="88" x2="140" y2="100"/>
-      <line x1="154" y1="88" x2="154" y2="100"/>
-      <line x1="168" y1="88" x2="168" y2="100"/>
-    </g>
-    <text x="154" y="68" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">AI</text>
-  </g>
-  <text x="154" y="114" font-size="12" fill="#5f6a63" text-anchor="middle">AI処理</text>
-  <!-- 矢印2 -->
-  <g stroke="#263C36" stroke-width="2.5" fill="none">
-    <line x1="196" y1="60" x2="222" y2="60"/>
-    <polyline points="214,52 224,60 214,68"/>
-  </g>
-  <!-- 文書 -->
-  <g>
-    <rect x="238" y="22" width="52" height="70" rx="6" fill="#ffffff" stroke="#263C36" stroke-width="2.5"/>
-    <g stroke="#648675" stroke-width="3">
-      <line x1="248" y1="40" x2="280" y2="40"/>
-      <line x1="248" y1="54" x2="280" y2="54"/>
-      <line x1="248" y1="68" x2="266" y2="68"/>
-    </g>
-  </g>
-  <text x="264" y="114" font-size="12" fill="#5f6a63" text-anchor="middle">レポート</text>
-</svg>
-<p class="cap">音声 → AI処理 → レポート</p>
+<a class="btn-amber" href="blog-fortnite-ping-fps.html">実測まとめを読む →</a>
+<a class="hero-note-link" href="https://note.com/brisk_zinnia5459" target="_blank" rel="noopener">noteの記事一覧はこちら</a>
 </div>
-</div>
-
-<!-- 安心ポイント -->
-<div class="trust-band">
-<div class="trust-item">
-<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-<p><strong>内容を確認して納品</strong>AIが文案の作成から内容の確認・仕上げまでを行い、納品します。</p>
-</div>
-<div class="trust-item">
-<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-<p><strong>やり取りはココナラ内で完結</strong>ファイルの受け渡しはココナラ内のみ。外部に置きません。</p>
-</div>
-<div class="trust-item">
-<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
-<p><strong>納品後30日以内に削除</strong>お預かりしたデータは、納品後30日以内に削除します。</p>
-</div>
-</div>
-
-<p style="margin-top:28px;">AIによる文字起こし・要約を活用し、AIが内容を確認してから納品します。音声データの利用についての同意は、購入者側で取得・確認をお願いします。</p>
 
 <section class="block">
 <h2>新着記事</h2>
-<ul class="blog-grid">
-<li class="blog-card">
-<div class="thumb">
-<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="2 12 7 12 10 5 14 19 17 12 22 12"/></svg>
-</div>
-<div class="body">
-<span class="date">2026-12-01</span>
-<a class="title" href="blog-fortnite-ping-fps.html">フォートナイトのPing・FPSを改善する方法｜実測まとめ</a>
-<p>10Gbps回線＋有線LANでの実測（東京サーバー約8〜12ms）と、Ping・FPS・入力遅延の切り分けを、測定条件つきでまとめました。</p>
-</div>
-</li>
-<li class="blog-card">
-<div class="thumb">
-<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18z"/></svg>
-</div>
-<div class="body">
-<span class="date">2026-12-02</span>
-<a class="title" href="blog-10giga-compare.html">10ギガ光回線を比較するときの正しい判断手順｜「月額の安さ」と「最大○万円」に惑わされないために</a>
+<div class="cards">
+<a class="post-card featured" href="blog-10giga-compare.html">
+<div class="card-meta"><span class="tag">回線・ネットワーク</span><span class="dest dest-site">このサイト</span><span>2026-12-02</span></div>
+<h3>10ギガ光回線を比較するときの正しい判断手順｜「月額の安さ」と「最大○万円」に惑わされないために</h3>
 <p>表示月額では比べられない10ギガ回線を、エリア・実質月額・工事費・宅内機器・IPv6/IPoEの5点で整理した、調査ベースの比較です。</p>
-</div>
-</li>
-<li class="blog-card">
-<div class="thumb">
-<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-</div>
-<div class="body">
-<span class="date">2026-12-02</span>
-<a class="title" href="blog-vpn-public-wifi.html">公衆Wi-FiでVPNは必要か｜できること・できないことを正直に整理する</a>
+</a>
+<a class="post-card" href="blog-vpn-choice.html">
+<div class="card-meta"><span class="tag">回線・ネットワーク</span><span class="dest dest-site">このサイト</span><span>2026-12-02</span></div>
+<h3>VPNの選び方｜ExpressVPN・NordVPN・スイカVPNを用途で分ける</h3>
+<p>VPNを契約するならどれを選ぶか。3社を公式情報ベースで用途別に整理し、ゲームのPingには効かない理由も正直に書きます。</p>
+</a>
+<a class="post-card" href="blog-vpn-public-wifi.html">
+<div class="card-meta"><span class="tag">回線・ネットワーク</span><span class="dest dest-site">このサイト</span><span>2026-12-02</span></div>
+<h3>公衆Wi-FiでVPNは必要か｜できること・できないことを正直に整理する</h3>
 <p>公衆Wi-Fiのリスクと、VPNで防げること・防げないことを切り分けて整理しました。ゲームのPing改善とは別物である点も書いています。</p>
-</div>
-</li>
-<li class="blog-card">
-<div class="thumb">
-<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
-</div>
-<div class="body">
-<span class="date">2026-11-30</span>
-<a class="title" href="blog-koteihi-check.html">一人暮らしの固定費チェック｜月1回見るだけで効く見直しリスト</a>
-<p>スマホ代・サブスク・ポイント失効・電気と通信の契約・カードの条件の5項目を、月1回見るだけで効く形に整理しました。</p>
-</div>
-</li>
-<li class="blog-card">
-<div class="thumb">
-<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg>
-</div>
-<div class="body">
-<span class="date">2026-12-01</span>
-<a class="title" href="https://note.com/brisk_zinnia5459/n/n72c6a59d7e29" target="_blank" rel="noopener">アフィリエイト審査に落ちた話｜AIの3者協議でサイトを直した3つのこと</a>
+</a>
+<a class="post-card" href="blog-fortnite-ping-fps.html">
+<div class="card-meta"><span class="tag">フォートナイト｜Ping・回線</span><span class="dest dest-site">このサイト</span><span>2026-12-01 更新</span></div>
+<h3>フォートナイトのPing・FPSを改善する方法｜実測まとめ</h3>
+<p>10Gbps回線＋有線LANでの実測と、Ping・FPS・入力遅延の切り分けを、測定条件つきでまとめました。</p>
+<span class="card-num">実測 Ping 約8〜12ms（東京サーバー）</span>
+</a>
+<a class="post-card" href="https://note.com/brisk_zinnia5459/n/n72c6a59d7e29" target="_blank" rel="noopener">
+<div class="card-meta"><span class="tag">AI・サービス</span><span class="dest dest-note">note</span><span>2026-12-01</span></div>
+<h3>アフィリエイト審査に落ちた話｜AIの3者協議でサイトを直した3つのこと</h3>
 <p>A8の審査で否認を受けたことをきっかけに、AIの3者協議でこのサイトを直した3つの改善をnoteに書きました。</p>
+</a>
+<a class="post-card" href="blog-koteihi-check.html">
+<div class="card-meta"><span class="tag">家計・ポイ活</span><span class="dest dest-site">このサイト</span><span>2026-11-30</span></div>
+<h3>一人暮らしの固定費チェック｜月1回見るだけで効く見直しリスト</h3>
+<p>スマホ代・サブスク・ポイント失効・電気と通信の契約・カードの条件の5項目を、月1回見るだけで効く形に整理しました。</p>
+</a>
 </div>
-</li>
-</ul>
+<p style="margin-top:20px;"><a href="blog.html">記事一覧（ブログ）を見る →</a></p>
 </section>
 
-<section class="block">
-<h2>おすすめサービス（PR）</h2>
-<p style="font-size:.85em; color:var(--muted); margin:0 0 14px;">広告リンクを含みます。条件は各公式サイトでご確認ください。</p>
-<ul class="blog-grid">
-<li class="blog-card">
-<a href="https://px.a8.net/svt/ejp?a8mat=4BGXIF+1MCJLU+38L8+BY641" target="_blank" rel="sponsored nofollow noopener" style="display:flex; flex-direction:column; flex:1; text-decoration:none; color:inherit;">
-<div class="thumb">
-<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+<div class="note-band">
+<p><strong>詳しい検証と有料記事は、noteで公開しています。</strong><br>測定データの全文や、診断から改善まで進めるチェックリストはnoteにまとめています。</p>
+<a class="btn-amber" href="https://note.com/brisk_zinnia5459" target="_blank" rel="noopener">noteの記事一覧を見る</a>
 </div>
-<div class="body">
-<span style="font-size:17px; font-weight:600; color:var(--ink); display:block; margin:4px 0 6px;">エポスカード</span>
-<p>年会費永久無料のクレジットカード</p>
-</div>
-</a>
-</li>
-<li class="blog-card">
-<a href="https://px.a8.net/svt/ejp?a8mat=4BIH37+6QBHJ6+1LP8+BWVTE" target="_blank" rel="sponsored nofollow noopener" style="display:flex; flex-direction:column; flex:1; text-decoration:none; color:inherit;">
-<div class="thumb">
-<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7l1.8 3.6 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4L6.2 11.2l4-.6z"/></svg>
-</div>
-<div class="body">
-<span style="font-size:17px; font-weight:600; color:var(--ink); display:block; margin:4px 0 6px;">ハピタス</span>
-<p>買い物前に経由するだけでポイントが貯まるポイントサイト。無料登録</p>
-</div>
-</a>
-</li>
-<li class="blog-card">
-<a href="https://px.a8.net/svt/ejp?a8mat=4BIH37+786HOI+3UM0+60H7M" target="_blank" rel="sponsored nofollow noopener" style="display:flex; flex-direction:column; flex:1; text-decoration:none; color:inherit;">
-<div class="thumb">
-<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
-</div>
-<div class="body">
-<span style="font-size:17px; font-weight:600; color:var(--ink); display:block; margin:4px 0 6px;">LIBMO</span>
-<p>格安SIM。20GBプランあり（料金は公式で確認）</p>
-</div>
-</a>
-</li>
-<li class="blog-card">
-<a href="https://px.a8.net/svt/ejp?a8mat=4BIH37+6W9TKY+3EV2+ZQFQA" target="_blank" rel="sponsored nofollow noopener" style="display:flex; flex-direction:column; flex:1; text-decoration:none; color:inherit;">
-<div class="thumb">
-<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>
-</div>
-<div class="body">
-<span style="font-size:17px; font-weight:600; color:var(--ink); display:block; margin:4px 0 6px;">法人専用ガソリンカード（ETC協同組合）</span>
-<p>法人・個人事業主向け。クレジット審査なしのガソリンカード</p>
-</div>
-</a>
-</li>
-<li class="blog-card">
-<a href="https://px.a8.net/svt/ejp?a8mat=4BIH37+6WV7N6+5ZAK+5YJRM" target="_blank" rel="sponsored nofollow noopener" style="display:flex; flex-direction:column; flex:1; text-decoration:none; color:inherit;">
-<div class="thumb">
-<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10m16 10V10M4 10h16M8 10V6h8v4"/></svg>
-</div>
-<div class="body">
-<span style="font-size:17px; font-weight:600; color:var(--ink); display:block; margin:4px 0 6px;">ETCコーポレートカード（関東通信事業協同組合）</span>
-<p>法人・個人事業主向け。高速代が最大40%割引（広告主の訴求に基づく）</p>
-</div>
-</a>
-</li>
-<li class="blog-card">
-<a href="https://px.a8.net/svt/ejp?a8mat=4BIH37+6S3SCI+CO4+61C2Q" target="_blank" rel="sponsored nofollow noopener" style="display:flex; flex-direction:column; flex:1; text-decoration:none; color:inherit;">
-<div class="thumb">
-<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><line x1="7" y1="7.5" x2="7.01" y2="7.5"/><line x1="7" y1="16.5" x2="7.01" y2="16.5"/></svg>
-</div>
-<div class="body">
-<span style="font-size:17px; font-weight:600; color:var(--ink); display:block; margin:4px 0 6px;">エックスサーバー</span>
-<p>国内シェアNo.1のレンタルサーバー（広告主の訴求に基づく）</p>
-</div>
-</a>
-</li>
-</ul>
-</section>
 
 <!-- サービス -->
 <section class="block">
 <h2>提供サービス（ココナラで受付中）</h2>
-
-<h3 class="cat-title">音声・文章</h3>
 <div class="svc-grid">
-
 <div class="card featured">
 <div class="svc-head">
 <div class="svc-icon">
@@ -319,146 +172,33 @@
 </div>
 <a class="btn" href="https://coconala.com/services/4523974" target="_blank" rel="noopener">ココナラで見る</a>
 </div>
-
-<div class="card">
-<div class="svc-head">
-<div class="svc-icon">
-<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg>
-</div>
-<div><h3>お店の口コミへの返信文を作成します</h3></div>
-</div>
-<p class="desc">お店に寄せられた口コミへの返信文を作成します。</p>
-<a class="btn sub" href="https://coconala.com/services/4535828" target="_blank" rel="noopener">ココナラで見る</a>
 </div>
 
-<div class="card">
-<div class="svc-head">
-<div class="svc-icon">
-<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+<details class="more">
+<summary>ほかのサービス（5件）を見る</summary>
+<div class="svc-mini">
+<div><span class="sm-title">お店の口コミへの返信文を作成します</span><span class="sm-desc">お店に寄せられた口コミへの返信文を作成します。</span></div>
+<a href="https://coconala.com/services/4535828" target="_blank" rel="noopener">ココナラで見る</a>
 </div>
-<div><h3>ネットショップの商品説明文を作成します</h3></div>
+<div class="svc-mini">
+<div><span class="sm-title">ネットショップの商品説明文を作成します</span><span class="sm-desc">ネットショップ向けの商品説明文を作成します。</span></div>
+<a href="https://coconala.com/services/4535834" target="_blank" rel="noopener">ココナラで見る</a>
 </div>
-<p class="desc">ネットショップ向けの商品説明文を作成します。</p>
-<a class="btn sub" href="https://coconala.com/services/4535834" target="_blank" rel="noopener">ココナラで見る</a>
+<div class="svc-mini">
+<div><span class="sm-title">YouTube・ショート動画の字幕起こし</span><span class="sm-desc">動画の音声を文字起こしし、字幕ファイル（SRT）で納品します。動画10分まで。モニター価格 2,000円（標準価格 3,000円・納期2日）</span></div>
+<a href="https://coconala.com/services/4528473" target="_blank" rel="noopener">ココナラで見る</a>
 </div>
-
+<div class="svc-mini">
+<div><span class="sm-title">YouTube・ショート動画の字幕焼き込み</span><span class="sm-desc">字幕を焼き込んだ動画で納品します。動画10分まで。モニター価格 3,000円（標準価格 5,000円・納期3日）</span></div>
+<a href="https://coconala.com/services/4528679" target="_blank" rel="noopener">ココナラで見る</a>
 </div>
-
-<h3 class="cat-title">動画</h3>
-<div class="svc-grid">
-
-<div class="card">
-<div class="svc-head">
-<div class="svc-icon">
-<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="6" y1="12" x2="12" y2="12"/><line x1="6" y1="16" x2="16" y2="16"/></svg>
+<div class="svc-mini">
+<div><span class="sm-title">競合3社比較表</span><span class="sm-desc">競合サービスの比較リサーチを、出典つきのレポートで納品します。モニター価格 3,000円（3社まで）／標準価格 5,000円（5社まで）・納期3日</span></div>
+<a href="https://coconala.com/services/4528560" target="_blank" rel="noopener">ココナラで見る</a>
 </div>
-<div><h3>YouTube・ショート動画の字幕起こし</h3></div>
-</div>
-<p class="desc">動画の音声を文字起こしし、字幕ファイル（SRT）で納品します。動画10分まで。</p>
-<div class="price-row">
-<div class="price-badge">モニター価格 2,000<span class="yen">円</span></div>
-<div class="price-sub">標準価格 3,000円 ・ 納期2日</div>
-<div class="monitor-note">※モニター価格は先着5名の取引完了分まで</div>
-</div>
-<a class="btn sub" href="https://coconala.com/services/4528473" target="_blank" rel="noopener">ココナラで見る</a>
-</div>
-
-<div class="card">
-<div class="svc-head">
-<div class="svc-icon">
-<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-</div>
-<div><h3>YouTube・ショート動画の字幕焼き込み</h3></div>
-</div>
-<p class="desc">字幕を焼き込んだ動画で納品します。動画10分まで。</p>
-<div class="price-row">
-<div class="price-badge">モニター価格 3,000<span class="yen">円</span></div>
-<div class="price-sub">標準価格 5,000円 ・ 納期3日</div>
-<div class="monitor-note">※モニター価格は先着5名の取引完了分まで</div>
-</div>
-<a class="btn sub" href="https://coconala.com/services/4528679" target="_blank" rel="noopener">ココナラで見る</a>
-</div>
-
-</div>
-
-<h3 class="cat-title">調査</h3>
-<div class="svc-grid">
-
-<div class="card">
-<div class="svc-head">
-<div class="svc-icon">
-<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
-</div>
-<div><h3>競合3社比較表</h3></div>
-</div>
-<p class="desc">競合サービスの比較リサーチを、出典つきのレポートで納品します。</p>
-<div class="price-row">
-<div class="price-badge">モニター価格 3,000<span class="yen">円</span><span class="price-sub">（3社まで）</span></div>
-<div class="price-sub">標準価格 5,000円（5社まで） ・ 納期3日</div>
-<div class="monitor-note">※モニター価格は先着5名の取引完了分まで</div>
-</div>
-<a class="btn sub" href="https://coconala.com/services/4528560" target="_blank" rel="noopener">ココナラで見る</a>
-</div>
-
-</div>
+</details>
+<p style="margin-top:20px;"><a href="service.html">サービスの詳細・納品サンプル・ご依頼の流れはこちら →</a></p>
 </section>
-
-<!-- 納品物サンプル -->
-<section class="block">
-<h2>納品物のイメージ</h2>
-<div class="sample">
-<span class="sample-tag">制作例（ダミーデータ）</span>
-<h3 class="sample-title">要約レポート：地域店舗のためのSNS集客セミナー</h3>
-<p class="sample-meta">音声 58分 ／ 話者 2名（講師・司会）／ 文字起こし全文つき</p>
-
-<h4>全体の要約</h4>
-<p style="margin:0;">地域の小規模店舗がSNSで集客するための考え方と、投稿づくりの具体手順を解説したセミナーの要約例です。講師は「フォロワー数より来店につながる投稿」を軸に、週3回の投稿リズムと、写真の撮り方・紹介文の型を紹介しました。</p>
-
-<h4>要点</h4>
-<ul>
-<li>集客の主戦場は「検索される投稿」。店名＋地域名＋メニュー名をタイトルに入れる</li>
-<li>投稿は週3回が目安。営業日・混雑状況など「今日の情報」を混ぜると反応が伸びる</li>
-<li>写真は自然光＋斜め45度が基本。加工より「明るさの統一」が大事</li>
-<li>反応の良かった投稿は月1回ふり返り、型として再利用する</li>
-</ul>
-
-<h4>キーワード</h4>
-<div class="kw-chips">
-<span>地域名キーワード</span><span>週3回投稿</span><span>自然光の写真</span><span>投稿の型化</span>
-</div>
-
-<p class="sample-note">※これは制作例（ダミーデータ）です。架空のセミナーを題材に作成したもので、実在の顧客データではありません。実際の納品物には、音声全体の文字起こしと、話題ごとの見出しつき要約が含まれます。</p>
-</div>
-</section>
-
-<!-- 依頼の流れ -->
-<section class="block">
-<h2>ご依頼の流れ</h2>
-<ol class="steps">
-<li>
-<span class="num">1</span>
-<strong>ココナラで購入</strong>
-<p>サービスページからご購入ください。内容に迷う場合は、購入前の相談も可能です。</p>
-</li>
-<li>
-<span class="num">2</span>
-<strong>音声ファイルをお渡し</strong>
-<p>ココナラのトークルームで音声ファイルをお送りください。やり取りはココナラ内で完結します。</p>
-</li>
-<li>
-<span class="num">3</span>
-<strong>レポート納品</strong>
-<p>文字起こし＋要約レポートを納品します。納品後30日以内にお預かりしたデータを削除します。</p>
-</li>
-</ol>
-</section>
-
-<div class="cta">
-<p style="margin-bottom:12px;">読み物や詳しい解説は、noteで発信しています。</p>
-<a class="btn" href="https://note.com/brisk_zinnia5459" target="_blank" rel="noopener">noteを見る</a>
-&nbsp;
-<a class="btn sub" href="blog.html">このサイトのブログ</a>
-</div>
 
 </div>
 </main>

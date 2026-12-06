@@ -9,10 +9,15 @@
 <meta property="og:description" content="フォートナイトのPingの目安と数字の読み方、10Gbps回線での実測（東京サーバー約8〜12ms）、ジッター・パケットロスとの違い、FPS側の問題との切り分けを、測定条件つきで全文掲載。深掘りのnote記事11本への案内付き。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://miraise-jp.github.io/miraise-site/blog-fortnite-ping-fps.html">
+<meta property="og:image" content="https://miraise-jp.github.io/miraise-site/ogp.png">
 <meta property="og:site_name" content="未来図MIRAise">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://miraise-jp.github.io/miraise-site/ogp.png">
 <meta name="twitter:title" content="フォートナイトのPing・FPSを改善する方法｜実測まとめ｜未来図MIRAise">
 <meta name="twitter:description" content="フォートナイトのPingの目安と数字の読み方、10Gbps回線での実測（東京サーバー約8〜12ms）、ジッター・パケットロスとの違い、FPS側の問題との切り分けを、測定条件つきで全文掲載。深掘りのnote記事11本への案内付き。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NKCHBR3D86"></script>
@@ -106,24 +111,24 @@
       <table style="border-collapse:collapse; width:100%; margin:16px 0;">
         <tbody>
           <tr>
-            <th style="border:1px solid #c9d2cc; background:#eef2ee; padding:8px 12px; text-align:left; white-space:nowrap;">回線</th>
-            <td style="border:1px solid #c9d2cc; padding:8px 12px;">光クロス系の光回線（契約上の最大10Gbps）</td>
+            <th style="border:1px solid #D8DCD2; background:#EFF3EF; padding:8px 12px; text-align:left; white-space:nowrap;">回線</th>
+            <td style="border:1px solid #D8DCD2; padding:8px 12px;">光クロス系の光回線（契約上の最大10Gbps）</td>
           </tr>
           <tr>
-            <th style="border:1px solid #c9d2cc; background:#eef2ee; padding:8px 12px; text-align:left; white-space:nowrap;">接続</th>
-            <td style="border:1px solid #c9d2cc; padding:8px 12px;">有線LAN（バッファローのCat6Aケーブル BSLS6ANU30BK、3m）</td>
+            <th style="border:1px solid #D8DCD2; background:#EFF3EF; padding:8px 12px; text-align:left; white-space:nowrap;">接続</th>
+            <td style="border:1px solid #D8DCD2; padding:8px 12px;">有線LAN（バッファローのCat6Aケーブル BSLS6ANU30BK、3m）</td>
           </tr>
           <tr>
-            <th style="border:1px solid #c9d2cc; background:#eef2ee; padding:8px 12px; text-align:left; white-space:nowrap;">PC</th>
-            <td style="border:1px solid #c9d2cc; padding:8px 12px;">自作PC（Ryzen 9 3900X、GTX 1660 SUPER、メモリ32GB）</td>
+            <th style="border:1px solid #D8DCD2; background:#EFF3EF; padding:8px 12px; text-align:left; white-space:nowrap;">PC</th>
+            <td style="border:1px solid #D8DCD2; padding:8px 12px;">自作PC（Ryzen 9 3900X、GTX 1660 SUPER、メモリ32GB）</td>
           </tr>
           <tr>
-            <th style="border:1px solid #c9d2cc; background:#eef2ee; padding:8px 12px; text-align:left; white-space:nowrap;">測定先</th>
-            <td style="border:1px solid #c9d2cc; padding:8px 12px;">Fortniteの東京サーバー</td>
+            <th style="border:1px solid #D8DCD2; background:#EFF3EF; padding:8px 12px; text-align:left; white-space:nowrap;">測定先</th>
+            <td style="border:1px solid #D8DCD2; padding:8px 12px;">Fortniteの東京サーバー</td>
           </tr>
           <tr>
-            <th style="border:1px solid #c9d2cc; background:#eef2ee; padding:8px 12px; text-align:left; white-space:nowrap;">基準の数字</th>
-            <td style="border:1px solid #c9d2cc; padding:8px 12px;">ゲーム内表示のPing（設定の「ネットデバッグ統計」）。ロビーではなくマッチ中の数字を見ます。pingコマンドやスピードテストは、原因を切り分ける補助として使います</td>
+            <th style="border:1px solid #D8DCD2; background:#EFF3EF; padding:8px 12px; text-align:left; white-space:nowrap;">基準の数字</th>
+            <td style="border:1px solid #D8DCD2; padding:8px 12px;">ゲーム内表示のPing（設定の「ネットデバッグ統計」）。ロビーではなくマッチ中の数字を見ます。pingコマンドやスピードテストは、原因を切り分ける補助として使います</td>
           </tr>
         </tbody>
       </table>
@@ -134,26 +139,26 @@
       <table style="border-collapse:collapse; width:100%; margin:16px 0;">
         <thead>
           <tr>
-            <th style="border:1px solid #c9d2cc; background:#263C36; color:#fff; padding:8px 12px; text-align:left;">数字の出方</th>
-            <th style="border:1px solid #c9d2cc; background:#263C36; color:#fff; padding:8px 12px; text-align:left;">読み方・判断</th>
+            <th style="border:1px solid #D8DCD2; background:#0E3B30; color:#fff; padding:8px 12px; text-align:left;">数字の出方</th>
+            <th style="border:1px solid #D8DCD2; background:#0E3B30; color:#fff; padding:8px 12px; text-align:left;">読み方・判断</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td style="border:1px solid #c9d2cc; padding:8px 12px;">約8〜12msで安定（筆者の環境）</td>
-            <td style="border:1px solid #c9d2cc; padding:8px 12px;">10Gbps回線＋有線LANでも、東京サーバーではこの範囲が実測です。0〜5msにはなりません（理由は次の章）。範囲が安定していれば、プレイへの影響は限定的です</td>
+            <td style="border:1px solid #D8DCD2; padding:8px 12px;">約8〜12msで安定（筆者の環境）</td>
+            <td style="border:1px solid #D8DCD2; padding:8px 12px;">10Gbps回線＋有線LANでも、東京サーバーではこの範囲が実測です。0〜5msにはなりません（理由は次の章）。範囲が安定していれば、プレイへの影響は限定的です</td>
           </tr>
           <tr>
-            <td style="border:1px solid #c9d2cc; padding:8px 12px;">平均は低いのに、最大値だけ大きく跳ねる</td>
-            <td style="border:1px solid #c9d2cc; padding:8px 12px;">その瞬間に遅れが発生している証拠です。平均が小さくても、時々跳ねたりロスがあったりすると撃ち負けの原因になります。平均値ではなく最大値とばらつきを見ます</td>
+            <td style="border:1px solid #D8DCD2; padding:8px 12px;">平均は低いのに、最大値だけ大きく跳ねる</td>
+            <td style="border:1px solid #D8DCD2; padding:8px 12px;">その瞬間に遅れが発生している証拠です。平均が小さくても、時々跳ねたりロスがあったりすると撃ち負けの原因になります。平均値ではなく最大値とばらつきを見ます</td>
           </tr>
           <tr>
-            <td style="border:1px solid #c9d2cc; padding:8px 12px;">時間帯で数字が変わる</td>
-            <td style="border:1px solid #c9d2cc; padding:8px 12px;">夕方から夜の混雑時と深夜では、同じ回線でも数字が変わります。夜だけ悪化するなら混雑の影響で、機器の買い替えでは解決しないことが多いです</td>
+            <td style="border:1px solid #D8DCD2; padding:8px 12px;">時間帯で数字が変わる</td>
+            <td style="border:1px solid #D8DCD2; padding:8px 12px;">夕方から夜の混雑時と深夜では、同じ回線でも数字が変わります。夜だけ悪化するなら混雑の影響で、機器の買い替えでは解決しないことが多いです</td>
           </tr>
           <tr>
-            <td style="border:1px solid #c9d2cc; padding:8px 12px;">接続方法で数字が変わる</td>
-            <td style="border:1px solid #c9d2cc; padding:8px 12px;">Wi-Fiで測った数字は、そのまま有線接続時の評価には使えません。評価したい接続方法で測るのが原則です</td>
+            <td style="border:1px solid #D8DCD2; padding:8px 12px;">接続方法で数字が変わる</td>
+            <td style="border:1px solid #D8DCD2; padding:8px 12px;">Wi-Fiで測った数字は、そのまま有線接続時の評価には使えません。評価したい接続方法で測るのが原則です</td>
           </tr>
         </tbody>
       </table>
@@ -171,26 +176,26 @@
 
       <svg viewBox="0 0 680 170" width="100%" role="img" aria-label="Pingの測定構成：自宅PCからルーター、インターネットの経路を経てFortniteの東京サーバーまで行き、返ってくるまでの往復時間がPing" style="max-width:680px; display:block; margin:20px auto;">
         <g>
-          <rect x="10" y="45" width="120" height="56" rx="8" fill="#263C36"/>
+          <rect x="10" y="45" width="120" height="56" rx="8" fill="#0E3B30"/>
           <text x="70" y="70" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">自宅PC</text>
           <text x="70" y="90" font-size="11" fill="#ffffff" text-anchor="middle">自作PC</text>
         </g>
         <g>
-          <rect x="195" y="45" width="120" height="56" rx="8" fill="#648675"/>
+          <rect x="195" y="45" width="120" height="56" rx="8" fill="#3E7261"/>
           <text x="255" y="70" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">ルーター</text>
           <text x="255" y="90" font-size="11" fill="#ffffff" text-anchor="middle">有線LAN・Cat6A</text>
         </g>
         <g>
-          <rect x="380" y="45" width="120" height="56" rx="8" fill="#648675"/>
+          <rect x="380" y="45" width="120" height="56" rx="8" fill="#3E7261"/>
           <text x="440" y="70" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">経路（中継）</text>
           <text x="440" y="90" font-size="11" fill="#ffffff" text-anchor="middle">距離と混雑の影響</text>
         </g>
         <g>
-          <rect x="565" y="45" width="105" height="56" rx="8" fill="#263C36"/>
+          <rect x="565" y="45" width="105" height="56" rx="8" fill="#0E3B30"/>
           <text x="617" y="70" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">東京サーバー</text>
           <text x="617" y="90" font-size="11" fill="#ffffff" text-anchor="middle">Fortnite</text>
         </g>
-        <g stroke="#263C36" stroke-width="2.5" fill="none">
+        <g stroke="#0E3B30" stroke-width="2.5" fill="none">
           <line x1="130" y1="62" x2="193" y2="62"/>
           <polyline points="185,55 195,62 185,69"/>
           <line x1="315" y1="62" x2="378" y2="62"/>
@@ -198,7 +203,7 @@
           <line x1="500" y1="62" x2="563" y2="62"/>
           <polyline points="555,55 565,62 555,69"/>
         </g>
-        <g stroke="#648675" stroke-width="2.5" fill="none">
+        <g stroke="#3E7261" stroke-width="2.5" fill="none">
           <line x1="563" y1="86" x2="500" y2="86"/>
           <polyline points="508,79 498,86 508,93"/>
           <line x1="378" y1="86" x2="315" y2="86"/>
@@ -206,8 +211,8 @@
           <line x1="193" y1="86" x2="130" y2="86"/>
           <polyline points="138,79 128,86 138,93"/>
         </g>
-        <text x="340" y="135" font-size="13" fill="#263C36" text-anchor="middle">行きと帰りの往復時間 ＝ Ping（この環境の実測：約8〜12ms）</text>
-        <text x="340" y="157" font-size="12" fill="#5f6a63" text-anchor="middle">帯域（10Gbps）は「一度に運べるデータの量」で、到達時間とは別物です</text>
+        <text x="340" y="135" font-size="13" fill="#0E3B30" text-anchor="middle">行きと帰りの往復時間 ＝ Ping（この環境の実測：約8〜12ms）</text>
+        <text x="340" y="157" font-size="12" fill="#5B665F" text-anchor="middle">帯域（10Gbps）は「一度に運べるデータの量」で、到達時間とは別物です</text>
       </svg>
 
       <p>帯域とPingの関係は、「道路の幅」と「到達時間」に例えられます。道路を広くしても、目的地までの距離は縮まりません。10Gbpsは道路を広くする契約であって、距離を縮める契約ではないのです。</p>
@@ -219,6 +224,11 @@
       </ul>
       <p>Pingを下げることだけを目的に10Gbpsを契約するのは、割に合いません。逆に、Pingで困っている人とダウンロード速度で困っている人では、選ぶべき対策が違います。</p>
 
+      <div class="note-cta">
+      <p class="nc-title">測定の全文と改善チェックリストは、noteにあります</p>
+      <p>このページは実測結果のまとめです。診断から改善まで順に進めるチェックリスト（有料）と、測定方法の詳しい解説（無料）はnoteにまとめています。</p>
+      <a class="btn-amber" href="https://note.com/brisk_zinnia5459/n/ncbc76eca785c" target="_blank" rel="noopener">noteのまとめ記事を見る（無料）</a>
+      </div>
       <h2>Ping・ジッター・パケットロスの違い</h2>
       <p>「Pingの表示は低いのに、キャラがワープする、弾が当たらない気がする」。このタイプのラグは、Pingの平均値だけ見ていても原因が見えてきません。疑うべきは、通信の「安定性」です。</p>
       <ul>
@@ -233,26 +243,26 @@
       <table style="border-collapse:collapse; width:100%; margin:16px 0;">
         <thead>
           <tr>
-            <th style="border:1px solid #c9d2cc; background:#263C36; color:#fff; padding:8px 12px; text-align:left;">症状</th>
-            <th style="border:1px solid #c9d2cc; background:#263C36; color:#fff; padding:8px 12px; text-align:left;">原因の方向</th>
-            <th style="border:1px solid #c9d2cc; background:#263C36; color:#fff; padding:8px 12px; text-align:left;">出やすい場面</th>
+            <th style="border:1px solid #D8DCD2; background:#0E3B30; color:#fff; padding:8px 12px; text-align:left;">症状</th>
+            <th style="border:1px solid #D8DCD2; background:#0E3B30; color:#fff; padding:8px 12px; text-align:left;">原因の方向</th>
+            <th style="border:1px solid #D8DCD2; background:#0E3B30; color:#fff; padding:8px 12px; text-align:left;">出やすい場面</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td style="border:1px solid #c9d2cc; padding:8px 12px;">画面全体がカクカクする。コマ落ちしたように見える</td>
-            <td style="border:1px solid #c9d2cc; padding:8px 12px;">FPS低下（PC側）：グラフィック設定が高すぎる、PCの温度が上がって性能が落ちている、ドライバーやバックグラウンドの負荷など</td>
-            <td style="border:1px solid #c9d2cc; padding:8px 12px;">建築が激しい場面、エフェクトが多い場面、終盤の混戦など、PCに負荷がかかる場面</td>
+            <td style="border:1px solid #D8DCD2; padding:8px 12px;">画面全体がカクカクする。コマ落ちしたように見える</td>
+            <td style="border:1px solid #D8DCD2; padding:8px 12px;">FPS低下（PC側）：グラフィック設定が高すぎる、PCの温度が上がって性能が落ちている、ドライバーやバックグラウンドの負荷など</td>
+            <td style="border:1px solid #D8DCD2; padding:8px 12px;">建築が激しい場面、エフェクトが多い場面、終盤の混戦など、PCに負荷がかかる場面</td>
           </tr>
           <tr>
-            <td style="border:1px solid #c9d2cc; padding:8px 12px;">キャラがワープする、撃ったはずの弾が当たらない、建築が一瞬遅れて出る、敵の動きが巻き戻る</td>
-            <td style="border:1px solid #c9d2cc; padding:8px 12px;">Ping・回線の揺れ（ネットワーク側）：回線の混雑、経路の問題、無線接続の不安定さ、宅内LANの問題など</td>
-            <td style="border:1px solid #c9d2cc; padding:8px 12px;">夕方から夜など回線が混む時間帯。時間帯によって症状が変わるのが特徴</td>
+            <td style="border:1px solid #D8DCD2; padding:8px 12px;">キャラがワープする、撃ったはずの弾が当たらない、建築が一瞬遅れて出る、敵の動きが巻き戻る</td>
+            <td style="border:1px solid #D8DCD2; padding:8px 12px;">Ping・回線の揺れ（ネットワーク側）：回線の混雑、経路の問題、無線接続の不安定さ、宅内LANの問題など</td>
+            <td style="border:1px solid #D8DCD2; padding:8px 12px;">夕方から夜など回線が混む時間帯。時間帯によって症状が変わるのが特徴</td>
           </tr>
           <tr>
-            <td style="border:1px solid #c9d2cc; padding:8px 12px;">画面は滑らかなのに、操作と画面の反応にズレを感じる。エイムが「重い」「遅れてついてくる」感覚</td>
-            <td style="border:1px solid #c9d2cc; padding:8px 12px;">入力遅延（接続方式・モニター・設定側）：コントローラーやマウスの接続方式、モニターのリフレッシュレート、垂直同期などの設定</td>
-            <td style="border:1px solid #c9d2cc; padding:8px 12px;">常時。時間帯や混戦とは関係なく、ずっと違和感がある場合</td>
+            <td style="border:1px solid #D8DCD2; padding:8px 12px;">画面は滑らかなのに、操作と画面の反応にズレを感じる。エイムが「重い」「遅れてついてくる」感覚</td>
+            <td style="border:1px solid #D8DCD2; padding:8px 12px;">入力遅延（接続方式・モニター・設定側）：コントローラーやマウスの接続方式、モニターのリフレッシュレート、垂直同期などの設定</td>
+            <td style="border:1px solid #D8DCD2; padding:8px 12px;">常時。時間帯や混戦とは関係なく、ずっと違和感がある場合</td>
           </tr>
         </tbody>
       </table>
@@ -339,7 +349,14 @@
       </div>
 
       <h2>このページで紹介した記事一覧</h2>
-      <p>Ping・回線編</p>
+      <p>まずはこの3本からどうぞ。</p>
+      <div class="rel-cards">
+      <a class="rel-card" href="https://note.com/brisk_zinnia5459/n/nd7292ac5d5eb" target="_blank" rel="noopener">FortniteのPingを正しく測定する方法｜ゲーム内表示と外部測定の違い<span class="rel-note">note（無料）</span></a>
+      <a class="rel-card" href="https://note.com/brisk_zinnia5459/n/n90529192ce60" target="_blank" rel="noopener">10Gbps回線でFortniteのPingを実測してみた｜東京サーバーで8〜12msになる理由<span class="rel-note">note（無料）</span></a>
+      <a class="rel-card" href="https://note.com/brisk_zinnia5459/n/ncbc76eca785c" target="_blank" rel="noopener">FortniteのPingは本当に回線で決まるのか？10Gbps回線でも撃ち負ける理由（無料ハブ版）<span class="rel-note">note（無料）</span></a>
+      </div>
+      <details class="more-articles"><summary>すべての紹介記事（11本）を見る</summary>
+<p>Ping・回線編</p>
       <ul>
         <li><a href="https://note.com/brisk_zinnia5459/n/nd7292ac5d5eb" target="_blank" rel="noopener">FortniteのPingを正しく測定する方法｜ゲーム内表示と外部測定の違い</a></li>
         <li><a href="https://note.com/brisk_zinnia5459/n/n90529192ce60" target="_blank" rel="noopener">10Gbps回線でFortniteのPingを実測してみた｜東京サーバーで8〜12msになる理由</a></li>
@@ -348,7 +365,7 @@
         <li><a href="https://note.com/brisk_zinnia5459/n/n26d67abd4721" target="_blank" rel="noopener">FortniteのPingは低いのにラグい！パケットロスと通信の揺れを調べる方法</a></li>
         <li><a href="https://note.com/brisk_zinnia5459/n/n6a6e45bd6a7d" target="_blank" rel="noopener">FortniteのPingはLANケーブルで変わる？Cat6・Cat6A・Cat7の違い</a></li>
       </ul>
-      <p>FPS・設定編</p>
+<p>FPS・設定編</p>
       <ul>
         <li><a href="https://note.com/brisk_zinnia5459/n/n43f758ab0c25" target="_blank" rel="noopener">Fortniteがカクつく原因は？FPS・Ping・入力遅延を切り分ける方法</a></li>
         <li><a href="https://note.com/brisk_zinnia5459/n/nda8501029f50" target="_blank" rel="noopener">Fortniteが重い・FPSが落ちる原因は熱？ゲーミングPCの温度を確認する方法</a></li>
@@ -356,6 +373,7 @@
         <li><a href="https://note.com/brisk_zinnia5459/n/n5d0d185936a8" target="_blank" rel="noopener">FortniteのPADは有線と無線どちらが有利？入力遅延と接続方式の違い</a></li>
         <li><a href="https://note.com/brisk_zinnia5459/n/n5b0cacf470be" target="_blank" rel="noopener">Fortniteのプレイ動画をOBSで録画する方法｜画質とファイル容量の調整</a></li>
       </ul>
+      </details>
 
       <p>※このページの実測値は、筆者自身の環境での測定をもとに書いています。測定値は環境や時間帯によって変わります。</p>
 

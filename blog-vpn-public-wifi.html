@@ -9,10 +9,15 @@
 <meta property="og:description" content="公衆Wi-Fiのリスク（盗聴・なりすましアクセスポイント・同一ネットワーク内の覗き見）と、VPNで防げること・防げないことを切り分けて整理。ゲームのPing改善とは別物である点も正直に書きます。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://miraise-jp.github.io/miraise-site/blog-vpn-public-wifi.html">
+<meta property="og:image" content="https://miraise-jp.github.io/miraise-site/ogp.png">
 <meta property="og:site_name" content="未来図MIRAise">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://miraise-jp.github.io/miraise-site/ogp.png">
 <meta name="twitter:title" content="公衆Wi-FiでVPNは必要か｜できること・できないことを正直に整理する｜未来図MIRAise">
 <meta name="twitter:description" content="公衆Wi-Fiのリスク（盗聴・なりすましアクセスポイント・同一ネットワーク内の覗き見）と、VPNで防げること・防げないことを切り分けて整理。ゲームのPing改善とは別物である点も正直に書きます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NKCHBR3D86"></script>
@@ -89,17 +94,17 @@
       <h1>公衆Wi-FiでVPNは必要か｜できること・できないことを正直に整理する</h1>
       <p class="date">2026-12-02 公開</p>
       <p style="font-size:.85em;opacity:.75;">※本記事にはプロモーションが含まれます。本記事のアフィリエイトリンクから申し込みがあった場合、筆者に報酬が支払われることがあります。なお、本記事で紹介するVPNサービスは、いずれも筆者自身が契約・使用しているものではありません。各社の公開情報をもとにした「調査ベース」の紹介です。「使ってみた感想」ではなく、仕組みと確認項目の整理としてお読みください。</p>
-      <div style="border:1.5px solid #648675; background:#fbfaf6; border-radius:10px; padding:16px 18px; margin:20px 0;">
-        <p style="margin:0 0 6px; font-size:.75em; letter-spacing:.08em; color:#5f6a63;">PR｜この記事で紹介しているサービス</p>
+      <div style="border:1.5px solid #3E7261; background:#FFFFFF; border-radius:10px; padding:16px 18px; margin:20px 0;">
+        <p style="margin:0 0 6px; font-size:.75em; letter-spacing:.08em; color:#5B665F;">PR｜この記事で紹介しているサービス</p>
         <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; padding:8px 0;">
-          <strong style="color:#263C36;">NordVPN</strong>
+          <strong style="color:#0E3B30;">NordVPN</strong>
           <span style="flex:1; min-width:200px; font-size:.92em;">大手VPN。長期プラン中心の料金体系</span>
-          <a href="https://px.a8.net/svt/ejp?a8mat=4BGR92+F6JZNM+3YFI+674EQ" target="_blank" rel="sponsored nofollow noopener" style="display:inline-block; background:#263C36; color:#fff; padding:8px 16px; border-radius:6px; font-size:.9em; white-space:nowrap;">料金とプランを見る</a>
+          <a href="https://px.a8.net/svt/ejp?a8mat=4BGR92+F6JZNM+3YFI+674EQ" target="_blank" rel="sponsored nofollow noopener" style="display:inline-block; background:#0E3B30; color:#fff; padding:8px 16px; border-radius:6px; font-size:.9em; white-space:nowrap;">料金とプランを見る</a>
         </div>
-        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; padding:8px 0; border-top:1px solid #ddd5c4;">
-          <strong style="color:#263C36;">スイカVPN</strong>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; padding:8px 0; border-top:1px solid #E3E0D6;">
+          <strong style="color:#0E3B30;">スイカVPN</strong>
           <span style="flex:1; min-width:200px; font-size:.92em;">日本運営のVPN。お試しあり（条件は公式で確認）</span>
-          <a href="https://px.a8.net/svt/ejp?a8mat=4BGR92+FEW24I+4R3G+60OXE" target="_blank" rel="sponsored nofollow noopener" style="display:inline-block; background:#263C36; color:#fff; padding:8px 16px; border-radius:6px; font-size:.9em; white-space:nowrap;">料金とプランを見る</a>
+          <a href="https://px.a8.net/svt/ejp?a8mat=4BGR92+FEW24I+4R3G+60OXE" target="_blank" rel="sponsored nofollow noopener" style="display:inline-block; background:#0E3B30; color:#fff; padding:8px 16px; border-radius:6px; font-size:.9em; white-space:nowrap;">料金とプランを見る</a>
         </div>
       </div>
 
@@ -182,12 +187,17 @@
       </ul>
       <p>外出先で公衆Wi-Fiを使う機会が多く、その場で大事なアカウントに触ることがあるなら、VPNは検討に値します。逆に、自宅の回線が中心なら、優先順位は高くありません。「完全な安全」を売る道具は存在しないので、できることとできないことを分けて理解したうえで、自分の使い方に合うかどうかで判断してください。</p>
 
+      <div class="note-cta">
+      <p class="nc-title">この記事のnote版もあります</p>
+      <p>同じテーマをnoteでも公開しています。フォートナイトのPing実測など、ほかの検証記事もnoteにまとめています。</p>
+      <a class="btn-amber" href="https://note.com/brisk_zinnia5459/n/n94a8fbbf2017" target="_blank" rel="noopener">noteで読む（無料）</a>
+      </div>
       <h2>関連記事</h2>
-      <ul>
-        <li><a href="https://note.com/brisk_zinnia5459/n/nd7292ac5d5eb" target="_blank" rel="noopener">FortniteのPingを正しく測定する方法｜ゲーム内表示と外部測定の違い</a></li>
-        <li><a href="blog-fortnite-ping-fps.html">フォートナイトのPing・FPSを改善する方法｜実測まとめ（パケットロスと通信の揺れの調べ方を含む）</a></li>
-        <li><a href="blog-10giga-compare.html">10ギガ光回線を比較するときの正しい判断手順｜「月額の安さ」と「最大○万円」に惑わされないために</a></li>
-      </ul>
+      <div class="rel-cards">
+      <a class="rel-card" href="https://note.com/brisk_zinnia5459/n/nd7292ac5d5eb" target="_blank" rel="noopener">FortniteのPingを正しく測定する方法｜ゲーム内表示と外部測定の違い<span class="rel-note">note（無料）</span></a>
+      <a class="rel-card" href="blog-fortnite-ping-fps.html">フォートナイトのPing・FPSを改善する方法｜実測まとめ<span class="rel-note">このサイト</span></a>
+      <a class="rel-card" href="blog-10giga-compare.html">10ギガ光回線を比較するときの正しい判断手順<span class="rel-note">このサイト</span></a>
+      </div>
       <p>この記事はnoteでも公開しています：<a href="https://note.com/brisk_zinnia5459/n/n94a8fbbf2017" target="_blank" rel="noopener">公衆Wi-FiでVPNは必要か（note版）</a></p>
       <p style="font-size:.85em;opacity:.75;">※本記事の内容は2026年11月時点の公開情報をもとにしています。料金・条件は変更されることがあるため、申し込み前に各サービスの公式ページで最新の情報をご確認ください。</p>
 
