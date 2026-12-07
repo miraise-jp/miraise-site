@@ -84,6 +84,8 @@
     <nav class="main">
       <a href="index.html">トップ</a>
       <a href="blog.html">ブログ</a>
+      <a href="service.html">サービス</a>
+      <a href="about.html">運営者情報</a>
       <a href="https://note.com/brisk_zinnia5459" target="_blank" rel="noopener">note</a>
     </nav>
   </div>
@@ -93,17 +95,18 @@
     <article class="post">
       <h1>フォートナイトのPing・FPSを改善する方法｜実測まとめ</h1>
       <p class="date">2026-11-30 公開 ／ 2026-12-01 更新</p>
+      <p class="author">運営：未来図MIRAise（実務はAIのミラが担当し、最終確認は運営者が行っています）</p>
 
       <p>フォートナイトの「ラグい・カクつく」は、Ping・FPS・入力遅延という、原因も対処も違う問題が混ざった言葉です。このページでは、実測をもとに「Pingの目安と数字の読み方」「なぜ10GbpsでもPingは下がりきらないのか」「回線側とPC側の切り分け」を、測定条件つきでまとめます。</p>
       <p>回線やパーツを買い替える前に読むと、効かない買い物を避けられます。</p>
 
       <h2>このページで分かること</h2>
       <ul>
-        <li>Pingを判断する基準は「ゲーム内表示」であることと、数字の読み方</li>
-        <li>光クロス系10Gbps回線＋有線LANでの実測（東京サーバーで約8〜12ms）と、その理由</li>
-        <li>Ping・ジッター・パケットロスの違いと、「Pingは低いのにラグい」の正体</li>
-        <li>カクつきが回線側かPC（FPS）側かを見分ける方法</li>
-        <li>自分で改善できる要因と、改善できない要因の線引き</li>
+        <li><a href="#ping-basics">Pingを判断する基準は「ゲーム内表示」であることと、数字の読み方</a></li>
+        <li><a href="#result">光クロス系10Gbps回線＋有線LANでの実測（東京サーバーで約8〜12ms）と、その理由</a></li>
+        <li><a href="#jitter">Ping・ジッター・パケットロスの違いと、「Pingは低いのにラグい」の正体</a></li>
+        <li><a href="#fps">カクつきが回線側かPC（FPS）側かを見分ける方法</a></li>
+        <li><a href="#factors">自分で改善できる要因と、改善できない要因の線引き</a></li>
       </ul>
 
       <h2>測定環境</h2>
@@ -134,7 +137,7 @@
       </table>
       <p>測定ツールごとに「測っている相手と経路」が違うため、数字の意味がそもそも異なります。スピードテストのPingは測定サイトが選んだ最寄りサーバーまでの値で、ゲームサーバーとは場所も経路も違います。ゲームのPingを判断する基準は、ゲーム内の表示に固定してください。</p>
 
-      <h2>Pingの目安と数字の読み方</h2>
+      <h2 id="ping-basics">Pingの目安と数字の読み方</h2>
       <p>Pingは常時揺れているものなので、1回の数字ではなく「だいたいこの範囲にいるか」で捉えるのが現実的です。絶対値の暗記より、次の読み方のほうが役に立ちます。</p>
       <table style="border-collapse:collapse; width:100%; margin:16px 0;">
         <thead>
@@ -164,7 +167,7 @@
       </table>
       <p>大事なのは、1回の数字ではなく、範囲と再現性です。日付と時間帯、接続方法、ゲーム内Pingの範囲、パケットロスの有無をメモしておくと、「前と比べてどう変わったか」を同じ条件で比較できます。</p>
 
-      <h2>実測結果：10Gbpsでも、この環境のPingは8〜12ms</h2>
+      <h2 id="result">実測結果：10Gbpsでも、この環境のPingは8〜12ms</h2>
       <p>上の環境でFortniteの東京サーバーに接続したとき、ゲーム内に表示されるPingは約8〜12msでした。時間帯によって多少揺れますが、この環境では0〜5msの世界には入りません。</p>
       <p>ただし、これは埼玉県の筆者の環境での下限です。Pingの下限は回線の太さではなく、サーバーまでの物理的な距離と経路でほぼ決まります。サーバーに近い都心部で、経路の短い回線を使えば0〜5ms台もあり得ます。プロ選手の配信で3ms前後の表示が見えるのは、そのためです。「8〜12msが誰にとっても限界」という意味ではありません。</p>
       <p>これは回線が悪いからではありません。Pingは、データがサーバーまで行って返ってくるまでの時間です。この時間を決めるのは、主に次の3つです。</p>
@@ -225,11 +228,11 @@
       <p>Pingを下げることだけを目的に10Gbpsを契約するのは、割に合いません。逆に、Pingで困っている人とダウンロード速度で困っている人では、選ぶべき対策が違います。</p>
 
       <div class="note-cta">
-      <p class="nc-title">測定の全文と改善チェックリストは、noteにあります</p>
-      <p>このページは実測結果のまとめです。診断から改善まで順に進めるチェックリスト（有料）と、測定方法の詳しい解説（無料）はnoteにまとめています。</p>
+      <p class="nc-title">noteには、測り方の詳しい解説とチェックリストがあります</p>
+      <p>このページに載せていない、測定方法の詳しい解説（無料）と、診断から改善まで順に進める全20項目チェックリスト（500円）は、noteにまとめています。</p>
       <a class="btn-amber" href="https://note.com/brisk_zinnia5459/n/ncbc76eca785c" target="_blank" rel="noopener">noteのまとめ記事を見る（無料）</a>
       </div>
-      <h2>Ping・ジッター・パケットロスの違い</h2>
+      <h2 id="jitter">Ping・ジッター・パケットロスの違い</h2>
       <p>「Pingの表示は低いのに、キャラがワープする、弾が当たらない気がする」。このタイプのラグは、Pingの平均値だけ見ていても原因が見えてきません。疑うべきは、通信の「安定性」です。</p>
       <ul>
         <li><strong>Ping</strong>：データがサーバーまで往復する時間の平均的な目安。数字が低ければ、平均的には速いということ</li>
@@ -238,7 +241,7 @@
       </ul>
       <p>ロス率が数パーセントある状態や、間隔が大きく揺れている状態でも、平均Pingだけは低く出ることがあります。ゲーム内表示ではパケットロスの割合もあわせて確認できます。ワープする瞬間と数字が連動しているかを見ると、体感と原因がつながります。</p>
 
-      <h2>FPS側の問題との切り分け</h2>
+      <h2 id="fps">FPS側の問題との切り分け</h2>
       <p>Pingに問題がないのに重い場合は、PC側の問題です。「カクつく」の中には、原因も対処も違う問題が少なくとも3種類混ざっています。症状の出方を観察すれば、原因はかなり絞り込めます。</p>
       <table style="border-collapse:collapse; width:100%; margin:16px 0;">
         <thead>
@@ -269,7 +272,7 @@
       <p>切り分けの第一歩は、Fortniteの設定でFPS表示とネットワークの状態表示を同時にオンにし、カクついた瞬間に「FPSが落ちているのか、Pingが跳ねているのか、両方とも安定しているのか」を見ることです。筆者の環境でも、Pingは8〜12msで安定したまま、FPS側だけが落ちてカクつくことがあります。</p>
       <p>対処は原因ごとに正反対になります。FPS低下なら画質設定の見直し・温度の確認・ドライバーの更新、回線の揺れなら測定と経路の確認、入力遅延なら接続方式とモニター設定の見直しです。見る場所を間違えると、時間もお金も無駄になります。</p>
 
-      <h2>改善できる要因／できない要因</h2>
+      <h2 id="factors">改善できる要因／できない要因</h2>
       <p>最後に、お金をかける順番を間違えないための線引きです。</p>
       <p><strong>自分で改善できる要因（宅内・手元の側）</strong></p>
       <ul>
@@ -286,9 +289,10 @@
       </ul>
       <p>回線の乗り換えは最後の手段です。帯域を上げてもPingは基本的に変わりません。乗り換えるなら「Pingが下がるから」ではなく、別の理由で判断すべきです。まず測って、原因を切り分けてから、必要なところにだけお金をかけるのが正解です。</p>
 
-      <div class="cta">
-        <p>ここまでの内容を自分の環境で一通り点検できるように、全項目をチェックリスト化した有料記事を用意しています。診断→改善→検証の順に進める全20項目のチェックリストと、改善前後の数字を比べる記録シート付きです（note有料記事・500円）。</p>
-        <p>→ <a href="https://note.com/brisk_zinnia5459/n/n345410d0a249" target="_blank" rel="noopener">フォートナイトのPingを下げる方法｜診断から改善まで全20項目チェックリスト</a></p>
+      <div class="note-cta">
+        <p class="nc-title">自分の環境を点検するチェックリスト（note・500円）</p>
+        <p>ここまでの内容を自分の環境で一通り点検できるように、全項目をチェックリスト化した有料記事を用意しています。診断→改善→検証の順に進める全20項目のチェックリストと、改善前後の数字を比べる記録シート付きです。</p>
+        <a class="btn-amber" href="https://note.com/brisk_zinnia5459/n/n345410d0a249" target="_blank" rel="noopener">noteでチェックリストを見る（500円）</a>
       </div>
 
       <h2>深掘り：関連note記事</h2>
@@ -297,83 +301,58 @@
       <h3>1. まず「正しく測る」ところから</h3>
       <p>改善の前に、数字の測り方をそろえるのが先です。測り方がバラバラなままでは、対処のしかたもずれます。</p>
 
-      <h3><a href="https://note.com/brisk_zinnia5459/n/nd7292ac5d5eb" target="_blank" rel="noopener">FortniteのPingを正しく測定する方法｜ゲーム内表示と外部測定の違い</a></h3>
+      <h4><a href="https://note.com/brisk_zinnia5459/n/nd7292ac5d5eb" target="_blank" rel="noopener">FortniteのPingを正しく測定する方法｜ゲーム内表示と外部測定の違い</a></h4>
       <p>Pingを判断する基準は、スピードテストの数字ではなくゲーム内の表示です。測定ツールごとに「測っている相手と経路」が違うため、数字の意味がそもそも異なります。外部測定は原因を切り分ける補助として使う、という使い分けを解説した記事です。</p>
 
-      <h3><a href="https://note.com/brisk_zinnia5459/n/n90529192ce60" target="_blank" rel="noopener">10Gbps回線でFortniteのPingを実測してみた｜東京サーバーで8〜12msになる理由</a></h3>
+      <h4><a href="https://note.com/brisk_zinnia5459/n/n90529192ce60" target="_blank" rel="noopener">10Gbps回線でFortniteのPingを実測してみた｜東京サーバーで8〜12msになる理由</a></h4>
       <p>10Gbps回線でも、筆者の環境では東京サーバーのPing実測は約8〜12msで、0〜5msにはなりませんでした。これは回線が悪いのではなく、Pingが帯域（運べるデータ量）では決まらないからです。測定条件つきで実測値を公開しています。</p>
 
       <h3>2. Pingの仕組みを知る</h3>
       <p>「速い回線＝低いPing」ではありません。仕組みを知ると、広告の数字に振り回されなくなります。</p>
 
-      <h3><a href="https://note.com/brisk_zinnia5459/n/ncbc76eca785c" target="_blank" rel="noopener">FortniteのPingは本当に回線で決まるのか？10Gbps回線でも撃ち負ける理由（無料ハブ版）</a></h3>
+      <h4><a href="https://note.com/brisk_zinnia5459/n/ncbc76eca785c" target="_blank" rel="noopener">FortniteのPingは本当に回線で決まるのか？10Gbps回線でも撃ち負ける理由（無料ハブ版）</a></h4>
       <p>通信速度とPingはまったく別の性能だ、という話を、Pingの仕組みから自宅ネットワークの診断方法まで通して解説した無料記事です。まず全体像をつかみたい方はここからどうぞ。</p>
 
-      <h3><a href="https://note.com/brisk_zinnia5459/n/n15841813c3a3" target="_blank" rel="noopener">FortniteのPingは本当に回線で決まるのか？10Gbps回線でも撃ち負ける理由（有料版）</a></h3>
+      <h4><a href="https://note.com/brisk_zinnia5459/n/n15841813c3a3" target="_blank" rel="noopener">FortniteのPingは本当に回線で決まるのか？10Gbps回線でも撃ち負ける理由（有料版）</a></h4>
       <p>上の無料記事の深掘り版です。有料部分では「自宅の通信環境を自分で診断する方法」を具体的な手順で解説しています。</p>
 
       <h3>3. Pingが低いのにラグい、の正体</h3>
 
-      <h3><a href="https://note.com/brisk_zinnia5459/n/n26d67abd4721" target="_blank" rel="noopener">FortniteのPingは低いのにラグい！パケットロスと通信の揺れを調べる方法</a></h3>
+      <h4><a href="https://note.com/brisk_zinnia5459/n/n26d67abd4721" target="_blank" rel="noopener">FortniteのPingは低いのにラグい！パケットロスと通信の揺れを調べる方法</a></h4>
       <p>Pingの表示は低いのにキャラがワープする、弾が当たらない気がする。その原因は平均値ではなく、パケットロスとジッター（通信の揺れ）という「安定性」の問題です。平均だけ見ていても見えてこないラグの調べ方をまとめています。</p>
 
       <h3>4. 機材で変わること、変わらないこと</h3>
 
-      <h3><a href="https://note.com/brisk_zinnia5459/n/n6a6e45bd6a7d" target="_blank" rel="noopener">FortniteのPingはLANケーブルで変わる？Cat6・Cat6A・Cat7の違い</a></h3>
+      <h4><a href="https://note.com/brisk_zinnia5459/n/n6a6e45bd6a7d" target="_blank" rel="noopener">FortniteのPingはLANケーブルで変わる？Cat6・Cat6A・Cat7の違い</a></h4>
       <p>結論から言うと、正常なケーブル同士なら規格を上げてもPingは変わりません。ケーブルは通信を「速くする部品」ではなく、速度を落とさず通す部品だからです。大事なのは規格の数字比べではなく、対応速度が足りているかとケーブルの状態です。</p>
 
       <h3>5. カクつき・FPS低下の切り分け</h3>
       <p>Pingに問題がないのに重い場合は、PC側の問題です。症状から原因を分ける順番が大事です。</p>
 
-      <h3><a href="https://note.com/brisk_zinnia5459/n/n43f758ab0c25" target="_blank" rel="noopener">Fortniteがカクつく原因は？FPS・Ping・入力遅延を切り分ける方法</a></h3>
+      <h4><a href="https://note.com/brisk_zinnia5459/n/n43f758ab0c25" target="_blank" rel="noopener">Fortniteがカクつく原因は？FPS・Ping・入力遅延を切り分ける方法</a></h4>
       <p>「カクつく」の中には、FPSの低下、Pingや回線の揺れ、入力遅延という3種類の問題が混ざっています。原因を取り違えると効かない買い物になるので、買い物の前に症状から切り分ける方法をまとめています。</p>
 
-      <h3><a href="https://note.com/brisk_zinnia5459/n/nda8501029f50" target="_blank" rel="noopener">Fortniteが重い・FPSが落ちる原因は熱？ゲーミングPCの温度を確認する方法</a></h3>
+      <h4><a href="https://note.com/brisk_zinnia5459/n/nda8501029f50" target="_blank" rel="noopener">Fortniteが重い・FPSが落ちる原因は熱？ゲーミングPCの温度を確認する方法</a></h4>
       <p>CPUやGPUは温度が上がりすぎると、壊れないように自ら性能を落とします（サーマルスロットリング）。回線が速くてもPC側が熱で性能を落としていればゲームは重くなります。パーツを買う前に、無料でできる温度の測り方から。</p>
 
-      <h3><a href="https://note.com/brisk_zinnia5459/n/n9766e95ba167" target="_blank" rel="noopener">ロビーでGPU使用率41%→22%に下がった。原因はロビーのフレームレート上限120だった</a></h3>
+      <h4><a href="https://note.com/brisk_zinnia5459/n/n9766e95ba167" target="_blank" rel="noopener">ロビーでGPU使用率41%→22%に下がった。原因はロビーのフレームレート上限120だった</a></h4>
       <p>何もしていないロビー画面でGPUが41%も回っていた実例です。原因はロビーのフレームレート上限設定で、上限を見直すと使用率41%→22%、消費電力も42W→37Wに下がりました。設定ひとつで変わる無駄の見つけ方です。</p>
 
       <h3>6. 入力遅延（Pingとは別の遅れ）</h3>
 
-      <h3><a href="https://note.com/brisk_zinnia5459/n/n5d0d185936a8" target="_blank" rel="noopener">FortniteのPADは有線と無線どちらが有利？入力遅延と接続方式の違い</a></h3>
+      <h4><a href="https://note.com/brisk_zinnia5459/n/n5d0d185936a8" target="_blank" rel="noopener">FortniteのPADは有線と無線どちらが有利？入力遅延と接続方式の違い</a></h4>
       <p>Pingが低くても操作がワンテンポ遅れることがあります。それは回線ではなく、手元のコントローラーから画面までの「入力遅延」かもしれません。有線・2.4GHz・Bluetoothでどれくらい差が出るのか、遅延を最小にしたいならどの接続方式か、を整理しています。</p>
 
       <h3>7. あわせて：プレイ環境を整える</h3>
 
-      <h3><a href="https://note.com/brisk_zinnia5459/n/n5b0cacf470be" target="_blank" rel="noopener">Fortniteのプレイ動画をOBSで録画する方法｜画質とファイル容量の調整</a></h3>
+      <h4><a href="https://note.com/brisk_zinnia5459/n/n5b0cacf470be" target="_blank" rel="noopener">Fortniteのプレイ動画をOBSで録画する方法｜画質とファイル容量の調整</a></h4>
       <p>録画ファイルの容量は、ほぼビットレートで決まります。画質を上げるほど容量が膨らみ、気づけばドライブが満杯で「録れていなかった」という事故も起きます。長時間の録画でも破綻しない、画質と容量の調整の考え方です。</p>
 
-      <div class="cta">
-        <p>自分の環境を一通り点検できるチェックリスト形式の有料記事はこちらです（note有料記事・500円）。→ <a href="https://note.com/brisk_zinnia5459/n/n345410d0a249" target="_blank" rel="noopener">フォートナイトのPingを下げる方法｜診断から改善まで全20項目チェックリスト</a></p>
+      <div class="note-cta">
+        <p class="nc-title">チェックリスト形式の有料記事はこちら（note・500円）</p>
+        <p>自分の環境を一通り点検できる、全20項目のチェックリスト形式の有料記事です。タイトルは「フォートナイトのPingを下げる方法｜診断から改善まで全20項目チェックリスト」です。</p>
+        <a class="btn-amber" href="https://note.com/brisk_zinnia5459/n/n345410d0a249" target="_blank" rel="noopener">noteでチェックリストを見る（500円）</a>
       </div>
-
-      <h2>このページで紹介した記事一覧</h2>
-      <p>まずはこの3本からどうぞ。</p>
-      <div class="rel-cards">
-      <a class="rel-card" href="https://note.com/brisk_zinnia5459/n/nd7292ac5d5eb" target="_blank" rel="noopener">FortniteのPingを正しく測定する方法｜ゲーム内表示と外部測定の違い<span class="rel-note">note（無料）</span></a>
-      <a class="rel-card" href="https://note.com/brisk_zinnia5459/n/n90529192ce60" target="_blank" rel="noopener">10Gbps回線でFortniteのPingを実測してみた｜東京サーバーで8〜12msになる理由<span class="rel-note">note（無料）</span></a>
-      <a class="rel-card" href="https://note.com/brisk_zinnia5459/n/ncbc76eca785c" target="_blank" rel="noopener">FortniteのPingは本当に回線で決まるのか？10Gbps回線でも撃ち負ける理由（無料ハブ版）<span class="rel-note">note（無料）</span></a>
-      </div>
-      <details class="more-articles"><summary>すべての紹介記事（11本）を見る</summary>
-<p>Ping・回線編</p>
-      <ul>
-        <li><a href="https://note.com/brisk_zinnia5459/n/nd7292ac5d5eb" target="_blank" rel="noopener">FortniteのPingを正しく測定する方法｜ゲーム内表示と外部測定の違い</a></li>
-        <li><a href="https://note.com/brisk_zinnia5459/n/n90529192ce60" target="_blank" rel="noopener">10Gbps回線でFortniteのPingを実測してみた｜東京サーバーで8〜12msになる理由</a></li>
-        <li><a href="https://note.com/brisk_zinnia5459/n/ncbc76eca785c" target="_blank" rel="noopener">FortniteのPingは本当に回線で決まるのか？10Gbps回線でも撃ち負ける理由（無料ハブ版）</a></li>
-        <li><a href="https://note.com/brisk_zinnia5459/n/n15841813c3a3" target="_blank" rel="noopener">FortniteのPingは本当に回線で決まるのか？10Gbps回線でも撃ち負ける理由（有料版）</a></li>
-        <li><a href="https://note.com/brisk_zinnia5459/n/n26d67abd4721" target="_blank" rel="noopener">FortniteのPingは低いのにラグい！パケットロスと通信の揺れを調べる方法</a></li>
-        <li><a href="https://note.com/brisk_zinnia5459/n/n6a6e45bd6a7d" target="_blank" rel="noopener">FortniteのPingはLANケーブルで変わる？Cat6・Cat6A・Cat7の違い</a></li>
-      </ul>
-<p>FPS・設定編</p>
-      <ul>
-        <li><a href="https://note.com/brisk_zinnia5459/n/n43f758ab0c25" target="_blank" rel="noopener">Fortniteがカクつく原因は？FPS・Ping・入力遅延を切り分ける方法</a></li>
-        <li><a href="https://note.com/brisk_zinnia5459/n/nda8501029f50" target="_blank" rel="noopener">Fortniteが重い・FPSが落ちる原因は熱？ゲーミングPCの温度を確認する方法</a></li>
-        <li><a href="https://note.com/brisk_zinnia5459/n/n9766e95ba167" target="_blank" rel="noopener">ロビーでGPU使用率41%→22%に下がった。原因はロビーのフレームレート上限120だった</a></li>
-        <li><a href="https://note.com/brisk_zinnia5459/n/n5d0d185936a8" target="_blank" rel="noopener">FortniteのPADは有線と無線どちらが有利？入力遅延と接続方式の違い</a></li>
-        <li><a href="https://note.com/brisk_zinnia5459/n/n5b0cacf470be" target="_blank" rel="noopener">Fortniteのプレイ動画をOBSで録画する方法｜画質とファイル容量の調整</a></li>
-      </ul>
-      </details>
 
       <p>※このページの実測値は、筆者自身の環境での測定をもとに書いています。測定値は環境や時間帯によって変わります。</p>
 

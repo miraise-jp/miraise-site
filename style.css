@@ -179,6 +179,7 @@ li { margin-bottom: 6px; }
   transform: translateY(-2px);
   border-color: #CBD5C9;
 }
+.post-card:hover h3 { text-decoration: underline; }
 .post-card:active { transform: translateY(0); }
 .post-card:focus-visible { outline: 3px solid var(--cta); outline-offset: 2px; }
 .post-card.featured { grid-column: span 2; }
@@ -223,6 +224,9 @@ li { margin-bottom: 6px; }
 }
 .note-band p { margin: 0; flex: 1 1 320px; font-size: 16.5px; }
 .note-band strong { color: #ffffff; }
+.note-band-cta { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.note-band-sub { color: #DCE8E2; font-size: 14px; text-decoration: underline; }
+.note-band-sub:hover { color: #ffffff; }
 
 /* サービス */
 .cat-title {
@@ -364,9 +368,13 @@ article.post h2 {
   border-bottom: 2px solid var(--accent); color: var(--brand);
 }
 article.post .date { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+article.post .author { color: var(--muted); font-size: 13.5px; margin: -16px 0 22px; }
 article.post p a, article.post li a { text-decoration: underline; }
 article.post h3 a { text-decoration: none; }
 article.post h3 a:hover { text-decoration: underline; }
+article.post h4 { font-size: 16.5px; margin: 20px 0 6px; color: var(--brand); }
+article.post h4 a { text-decoration: none; }
+article.post h4 a:hover { text-decoration: underline; }
 
 /* 記事ページ：note CTAパネル */
 .note-cta {
@@ -434,8 +442,12 @@ footer.site .foot-nav { margin-top: 12px; }
   .hero { flex-direction: column; align-items: stretch; gap: 24px; padding-top: 40px; }
   .hero-copy .catch { font-size: 32px; }
   .hero-fig { flex: none; max-width: 340px; margin: 0 auto; width: 100%; }
-  .hero-panel { padding: 32px 24px; margin-top: 24px; }
+  .hero-panel { padding: 28px 22px; margin-top: 24px; }
   .hero-panel h1 { font-size: 27px; }
+  .hero-panel .hero-lead { font-size: 15.5px; margin-bottom: 16px; }
+  .hero-panel .hero-extra { display: none; }
+  .num-chips { margin-bottom: 20px; }
+  .num-chip.chip-pc { display: none; }
   .hero-panel .hero-note-link { display: inline-block; margin: 12px 0 0; }
   .cards { grid-template-columns: 1fr; }
   .post-card.featured { grid-column: span 1; }
@@ -447,8 +459,9 @@ footer.site .foot-nav { margin-top: 12px; }
   .steps { grid-template-columns: 1fr; }
   .blog-grid { grid-template-columns: 1fr; }
   section.block { margin-top: 56px; }
-  header.site .wrap { flex-direction: column; align-items: flex-start; gap: 6px; }
-  nav.main a { margin-left: 0; margin-right: 16px; }
+  header.site .wrap { flex-direction: column; align-items: stretch; gap: 8px; }
+  nav.main { display: flex; flex-wrap: nowrap; justify-content: space-between; }
+  nav.main a { margin: 0; font-size: 14px; white-space: nowrap; }
 }
 
 /* ブログ：カテゴリ別一覧 */
