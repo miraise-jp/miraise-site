@@ -16,6 +16,9 @@ blog.html の「記事一覧グリッド」と「新着記事」セクション�
   それ以外は無料扱いで追加して summary の "paid_unverified" に新規タイトルを列挙する
   （呼び出し側が目視確認するための合図）。
 - 「人気記事」セクションは note の閲覧数ベースの手動キュレーションなので触らない。
+- blog.html 内の note 記事リンクには計測用パラメータ ?ref=blog-list を付ける。
+  既存カードとの照合ではクエリ文字列を除いて同一判定する（付けたまま照合すると
+  既存記事を新規と誤認して二重追加してしまうため）。
 - blog.html を更新したときは、あわせて sitemap.xml の blog.html エントリの
   <lastmod> を当日（Asia/Tokyo）へ更新する（sitemap.xml が無い・該当エントリが
   無い場合は何もしない）。呼び出し側（cron）は blog.html と sitemap.xml を
@@ -147,6 +150,8 @@ def parse_grid(page):
         raw = cm.group(0)
         href_m = re.search(r'href="([^"]*)"', raw)
         url = href_m.group(1) if href_m else ""
+        # ?ref=blog-list 等の計測パラメータは記事URLの同一判定に含めない
+        url = url.split("?")[0]
         def attr(name, default=""):
             am = ATTR_RE(name).search(raw)
             return am.group(1) if am else default
@@ -177,9 +182,12 @@ def render_grid_card(rec):
     title_text = html.escape(rec["title"], quote=False)
     paid_attr = ' data-paid="1"' if rec["paid"] else ""
     badge = '<span class="paid-badge">有料</span>' if rec["paid"] else ""
+    href = rec["url"]
+    if any(h in href for h in NOTE_HOSTS) and "?" not in href:
+        href = href + "?ref=blog-list"
     return (
         f'<a class="vcard article-item" data-cat="{cat}" data-title="{title_attr}" '
-        f'data-date="{rec["date"]}" data-pv="0"{paid_attr} href="{rec["url"]}" target="_blank" rel="noopener">\n'
+        f'data-date="{rec["date"]}" data-pv="0"{paid_attr} href="{href}" target="_blank" rel="noopener">\n'
         f'          <span class="thumb {th}">{svg_icon(cat, 52)}{badge}</span>\n'
         f'          <span class="vbody"><span class="vtitle">{title_text}</span>'
         f'<span class="vmeta">{catname} ・ {rec["date"]}</span></span>\n'
@@ -192,8 +200,11 @@ def render_mini(rec):
     svg44 = rec["svg"].replace('width="52"', 'width="44"').replace('height="52"', 'height="44"')
     title_text = html.escape(rec["title"], quote=False)
     paid_suffix = " ・ 有料" if rec["paid"] else ""
+    href = rec["url"]
+    if any(h in href for h in NOTE_HOSTS) and "?" not in href:
+        href = href + "?ref=blog-list"
     return (
-        f'<a class="vcard mini" href="{rec["url"]}" target="_blank" rel="noopener">\n'
+        f'<a class="vcard mini" href="{href}" target="_blank" rel="noopener">\n'
         f'          <span class="thumb {rec["th"]}">{svg44}</span>\n'
         f'          <span class="vbody"><span class="vtitle">{title_text}</span>'
         f'<span class="vmeta">{catname} ・ {rec["date"]}{paid_suffix}</span></span>\n'
