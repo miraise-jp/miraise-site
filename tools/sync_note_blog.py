@@ -335,7 +335,9 @@ def main():
         if not url or url in records:
             continue
         cat = guess_category(it["title"])
-        paid = ("有料" in it["title"])
+        # 有料記事の正本リスト（2026-12-09 総点検で確定。タイトル判定だけでは漏れるため ID でも判定する）
+        PAID_IDS = {"na8cdbe018b1d", "n345410d0a249", "n15841813c3a3", "ncead823e99d9"}
+        paid = ("有料" in it["title"]) or any(pid in url for pid in PAID_IDS)
         rec = {
             "url": url,
             "cat": cat,
