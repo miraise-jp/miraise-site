@@ -1,18 +1,32 @@
 :root {
-  --bg: #F7F6F2;
+  /* リデザイン（B×C合体案）2026-12-12：B＝雑誌の紙面と差し色、C＝HUDの濃紺とネオン */
+  --bg: #FAF6EF;
   --surface: #ffffff;
-  --border: #E3E0D6;
-  --text: #1B2420;
-  --muted: #5B665F;
-  --brand: #0E3B30;
-  --brand-dark: #092A21;
+  --border: #E4DCCB;
+  --text: #14181D;
+  --muted: #5D6660;
+  --brand: #0B1220;
+  --brand-dark: #060A13;
   --cta: #FFB020;
   --cta-ink: #14201B;
   --link: #0B6B4F;
+  --neon: #22D3EE;
+  --neon-lime: #A3E635;
+  --mag: #E4572E;
+  /* カテゴリ色（カード・チップ・タグで共通使用） */
+  --cat-ping: #0891B2;
+  --cat-fps: #7C3AED;
+  --cat-pc: #2563EB;
+  --cat-network: #0D9488;
+  --cat-gadget: #D97706;
+  --cat-behavior: #DB2777;
+  --cat-ai: #4F46E5;
+  --cat-money: #15803D;
+  --cat-misc: #64748B;
   /* 旧変数名の互換エイリアス（既存ページ・インライン指定用） */
-  --ink: #0E3B30;
-  --accent: #3E7261;
-  --accent-soft: #E7EFEA;
+  --ink: #0B1220;
+  --accent: #0E7C66;
+  --accent-soft: #E9F2EC;
 }
 * { box-sizing: border-box; }
 body {
@@ -30,28 +44,40 @@ h1, h2, h3 { font-feature-settings: "palt"; }
 .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
 .wrap.narrow { max-width: 740px; }
 
-/* ヘッダー（深緑） */
+/* ヘッダー（モック1枚目トーン：紙面色＋明朝ロゴ＋赤い下線） */
 header.site {
-  background: var(--brand);
-  border-bottom: 1px solid var(--brand-dark);
+  background: #F7F1E5;
+  border-bottom: 1px solid var(--border);
 }
 header.site .wrap {
   display: flex; align-items: center; justify-content: space-between;
   padding-top: 14px; padding-bottom: 14px;
 }
-.logo { font-weight: 700; font-size: 20px; color: #ffffff; }
+.logo {
+  font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", "YuMincho", serif;
+  font-weight: 700; font-size: 21px; color: var(--text);
+  border-bottom: 3px solid var(--mag); padding-bottom: 3px;
+}
 .logo:hover { text-decoration: none; }
-.logo small { display: block; font-size: 11px; color: #B9CFC4; font-weight: 400; }
-nav.main a { margin-left: 18px; color: #DCE8E2; font-size: 15px; }
-nav.main a:hover { color: #ffffff; }
+.logo small {
+  display: block; font-size: 11px; color: var(--muted); font-weight: 400;
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+    "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif;
+}
+nav.main a { margin-left: 18px; color: var(--text); font-size: 15px; }
+nav.main a:hover { color: var(--mag); }
 .nav-menu { display: none; }
 
 /* 共通 */
 main { padding: 0 0 64px; }
 section.block { margin: 72px 0 0; }
 h2 {
-  font-size: 22px; margin: 0 0 20px; color: var(--brand);
-  padding-bottom: 8px; border-bottom: 2px solid var(--accent);
+  font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", "YuMincho", serif;
+  font-size: 26px; font-weight: 700; margin: 0 0 20px; color: var(--text);
+  display: flex; align-items: center; gap: 16px;
+}
+h2::after {
+  content: ""; flex: 1; height: 2px; background: var(--mag);
 }
 h3 { font-size: 17px; margin: 24px 0 8px; }
 p { margin: 0 0 14px; }
@@ -92,20 +118,99 @@ p { margin: 0 0 14px; }
 ul { padding-left: 22px; }
 li { margin-bottom: 6px; }
 
-/* ファーストビュー（トップ：深緑パネル） */
-.hero-panel {
-  background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+/* ファーストビュー（モック1枚目：全面写真ヒーロー。現状は写真を模した配色で代用し、実写に差し替え予定） */
+.hero-mag {
+  position: relative;
+  background:
+    linear-gradient(100deg, rgba(18,13,8,0.86) 0%, rgba(18,13,8,0.62) 45%, rgba(18,13,8,0.18) 75%, rgba(18,13,8,0.08) 100%),
+    url("assets/hero-desk.jpg") center / cover no-repeat,
+    linear-gradient(155deg, #2C2013 0%, #181310 55%, #0D0F14 100%);
   border-radius: 16px;
-  padding: 46px 42px;
-  margin-top: 36px;
-  color: #EAF2ED;
+  padding: 46px 44px 52px;
+  margin-top: 32px;
+  color: #F5EFE3;
+  overflow: hidden;
 }
-.hero-panel h1 {
-  font-size: 34px; line-height: 1.4; font-weight: 700;
-  color: #ffffff; margin: 0 0 14px; letter-spacing: 0.01em;
+.hero-mag .hc {
+  position: absolute; width: 24px; height: 24px; pointer-events: none;
+  border: 0 solid var(--neon); opacity: 0.85;
 }
-.hero-panel .hero-lead { font-size: 16.5px; margin: 0 0 8px; max-width: 660px; }
-.hero-panel .hero-ai { font-size: 13.5px; color: #B9CFC4; margin: 0 0 22px; }
+.hero-mag .hc.tl { top: 12px; left: 12px; border-top-width: 2px; border-left-width: 2px; }
+.hero-mag .hc.tr { top: 12px; right: 12px; border-top-width: 2px; border-right-width: 2px; }
+.hero-mag .hc.bl { bottom: 12px; left: 12px; border-bottom-width: 2px; border-left-width: 2px; }
+.hero-mag .hc.br { bottom: 12px; right: 12px; border-bottom-width: 2px; border-right-width: 2px; }
+.hero-ph-label {
+  position: absolute; right: 16px; bottom: 14px;
+  font-size: 11px; letter-spacing: 0.06em; color: rgba(245,239,227,0.8);
+  border: 1px dashed rgba(245,239,227,0.55); border-radius: 4px;
+  padding: 2px 10px; background: rgba(0,0,0,0.3);
+}
+.hero-kicker {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13.5px; font-weight: 700; letter-spacing: 0.08em;
+  color: #FFFFFF; margin: 0 0 16px;
+  text-shadow: 0 1px 8px rgba(0,0,0,0.45);
+}
+.kicker-tag {
+  background: var(--mag); color: #fff;
+  font-size: 12.5px; font-weight: 800; letter-spacing: 0.12em;
+  padding: 2px 10px; border-radius: 3px;
+}
+.hero-mag h1 {
+  font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", "YuMincho", serif;
+  font-size: 40px; line-height: 1.45; font-weight: 700;
+  color: #ffffff; margin: 0 0 16px;
+  text-shadow: 0 2px 14px rgba(0,0,0,0.5);
+}
+.hero-mag .hero-lead { font-size: 16px; margin: 0 0 8px; color: #F5EFE3; text-shadow: 0 1px 8px rgba(0,0,0,0.45); }
+.hero-mag .hero-ai { font-size: 13px; color: rgba(245,239,227,0.78); margin: 0 0 20px; }
+.gear-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 26px; }
+.gear-chip {
+  border: 1px solid rgba(255,255,255,0.5);
+  background: rgba(0,0,0,0.28);
+  border-radius: 4px; padding: 3px 12px;
+  font-size: 13.5px; font-weight: 700; color: #FFFFFF;
+}
+.hero-cta-row { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+.btn-neon {
+  display: inline-block;
+  border: 2px solid var(--neon); border-radius: 6px;
+  background: rgba(6,10,19,0.35); color: #ffffff;
+  font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", "YuMincho", serif;
+  font-size: 17px; font-weight: 700; letter-spacing: 0.06em;
+  padding: 11px 26px;
+  box-shadow: 0 0 14px rgba(34,211,238,0.35), inset 0 0 10px rgba(34,211,238,0.12);
+}
+.btn-neon:hover { text-decoration: none; background: rgba(34,211,238,0.16); }
+.hero-mag .hero-note-link { color: #EDE6D6; font-size: 14px; text-decoration: underline; }
+.hero-mag .hero-note-link:hover { color: #ffffff; }
+/* ヒーロー右側：ガジェット写真の差し替え枠（HUDフレーム） */
+.hero-visual { margin: 0; position: relative; }
+.hud-frame { padding: 14px; }
+.hud-frame .hc {
+  position: absolute; width: 26px; height: 26px; pointer-events: none;
+  border: 0 solid var(--neon);
+}
+.hud-frame .hc.tl { top: 0; left: 0; border-top-width: 3px; border-left-width: 3px; }
+.hud-frame .hc.tr { top: 0; right: 0; border-top-width: 3px; border-right-width: 3px; }
+.hud-frame .hc.bl { bottom: 0; left: 0; border-bottom-width: 3px; border-left-width: 3px; }
+.hud-frame .hc.br { bottom: 0; right: 0; border-bottom-width: 3px; border-right-width: 3px; }
+.hero-visual-ph {
+  aspect-ratio: 4 / 3;
+  background:
+    radial-gradient(ellipse at 50% 110%, rgba(228,87,46,0.28), transparent 60%),
+    linear-gradient(160deg, #1B2A44, #0A1322);
+  border: 1px solid rgba(34,211,238,0.35);
+  border-radius: 8px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 14px; color: #D9F6FD; padding: 18px; text-align: center;
+}
+.hero-visual-ph .ph-icons { display: flex; gap: 20px; align-items: flex-end; color: var(--neon); }
+.hero-visual-ph .ph-label {
+  font-size: 11.5px; letter-spacing: 0.06em; color: #9FB4C7;
+  border: 1px dashed rgba(159,180,199,0.6); border-radius: 4px; padding: 2px 10px;
+}
+/* 旧クラス（互換のため残置） */
 .num-chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 28px; }
 .num-chip {
   border: 1px solid rgba(255,255,255,0.35);
@@ -114,9 +219,6 @@ li { margin-bottom: 6px; }
   font-size: 14px; color: #ffffff;
 }
 .num-chip strong { color: var(--cta); font-size: 16px; }
-.hero-panel .hero-note-link {
-  color: #DCE8E2; font-size: 14px; margin-left: 16px; text-decoration: underline;
-}
 
 /* 旧ヒーロー（サービスページで使用） */
 .hero {
@@ -198,11 +300,11 @@ li { margin-bottom: 6px; }
 .dest-note { color: #2e7d5b; }
 .dest-site { color: #8a6d1d; }
 .post-card h3 {
-  margin: 0 0 6px; font-size: 18px; color: var(--brand); line-height: 1.5;
+  margin: 0 0 6px; font-size: 19px; font-weight: 800; color: var(--text); line-height: 1.5;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.post-card.featured h3 { font-size: 21px; }
+.post-card.featured h3 { font-size: 22px; }
 .post-card p {
   margin: 0; font-size: 14.5px; color: var(--muted);
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
@@ -436,13 +538,14 @@ details.more-articles summary {
 
 /* フッター */
 footer.site {
-  border-top: 1px solid var(--border);
-  background: var(--surface);
+  border-top: 3px solid var(--mag);
+  background: var(--brand);
   padding: 28px 0;
-  color: var(--muted);
+  color: #9FB4C7;
   font-size: 13px;
   text-align: center;
 }
+footer.site a { color: #E8EEF4; }
 footer.site .disclosure { margin-top: 10px; font-size: 12.5px; }
 footer.site .foot-nav { margin-top: 12px; }
 
@@ -450,13 +553,13 @@ footer.site .foot-nav { margin-top: 12px; }
   .hero { flex-direction: column; align-items: stretch; gap: 24px; padding-top: 40px; }
   .hero-copy .catch { font-size: 32px; }
   .hero-fig { flex: none; max-width: 340px; margin: 0 auto; width: 100%; }
-  .hero-panel { padding: 28px 22px; margin-top: 24px; }
-  .hero-panel h1 { font-size: 27px; }
-  .hero-panel .hero-lead { font-size: 15.5px; margin-bottom: 6px; }
-  .hero-panel .hero-ai { margin-bottom: 16px; }
+  .hero-mag { padding: 32px 22px 46px; margin-top: 24px; }
+  .hero-mag h1 { font-size: 29px; }
+  .hero-mag .hero-lead { font-size: 15.5px; margin-bottom: 6px; }
+  .hero-mag .hero-ai { margin-bottom: 16px; }
   .num-chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; margin-bottom: 20px; }
   .num-chip { white-space: nowrap; flex: 0 0 auto; }
-  .hero-panel .hero-note-link { display: inline-block; margin: 12px 0 0; }
+  .hero-mag .hero-note-link { display: inline-block; margin: 4px 0 0; }
   .cards { grid-template-columns: 1fr; }
   .post-card.featured { grid-column: span 1; }
   .note-band { padding: 24px; }
@@ -488,22 +591,22 @@ footer.site .foot-nav { margin-top: 12px; }
   .nav-menu { display: block; position: relative; margin-left: 10px; }
   .nav-menu summary {
     list-style: none; cursor: pointer;
-    color: #DCE8E2; font-size: 14px;
-    border: 1px solid rgba(255,255,255,0.45); border-radius: 8px;
+    color: var(--text); font-size: 14px;
+    border: 1px solid rgba(20,24,29,0.4); border-radius: 8px;
     padding: 4px 12px;
   }
   .nav-menu summary::-webkit-details-marker { display: none; }
   .nav-menu-list {
     position: absolute; right: 0; top: calc(100% + 10px);
-    background: var(--brand-dark); border-radius: 10px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
     padding: 8px 0; min-width: 168px; z-index: 60;
-    box-shadow: 0 10px 26px rgba(0,0,0,0.28);
+    box-shadow: 0 10px 26px rgba(0,0,0,0.18);
   }
   .nav-menu-list a {
-    display: block; color: #DCE8E2; padding: 9px 18px;
+    display: block; color: var(--text); padding: 9px 18px;
     font-size: 15px; white-space: nowrap;
   }
-  .nav-menu-list a:hover { color: #ffffff; text-decoration: none; background: rgba(255,255,255,0.08); }
+  .nav-menu-list a:hover { color: var(--mag); text-decoration: none; background: #F1EAD9; }
 }
 
 /* ブログ：カテゴリ別一覧 */
@@ -643,3 +746,144 @@ footer.site .foot-nav { margin-top: 12px; }
 .src-label { display: block; margin-top: 6px; font-size: 12px; font-weight: 700; }
 .src-label.src-note { color: #2e7d5b; }
 .src-label.src-blog { color: #8a6d1d; }
+
+/* ============================================================
+   リデザイン（B×C合体案）2026-12-12 ステージング
+   B：雑誌（大きな写真・特集感・太い見出し）／C：ゲームHUD（ネオン・フレーム）
+   主役は回線速度ではなくガジェット。サムネイルは実写差し替え前提の枠。
+   ============================================================ */
+
+/* カテゴリ別サムネイル（index の .card-thumb と blog の .thumb で共通） */
+.th-ping { background: linear-gradient(135deg, #0B3542, var(--cat-ping)); }
+.th-fps { background: linear-gradient(135deg, #2A1650, var(--cat-fps)); }
+.th-pc { background: linear-gradient(135deg, #12294F, var(--cat-pc)); }
+.th-network { background: linear-gradient(135deg, #083F39, var(--cat-network)); }
+.th-gadget { background: linear-gradient(135deg, #4A2E07, var(--cat-gadget)); }
+.th-behavior { background: linear-gradient(135deg, #4A0E2A, var(--cat-behavior)); }
+.th-ai { background: linear-gradient(135deg, #1E1B4B, var(--cat-ai)); }
+.th-money { background: linear-gradient(135deg, #0C3520, var(--cat-money)); }
+.th-misc { background: linear-gradient(135deg, #2A3441, var(--cat-misc)); }
+
+/* トップ：記事カードのサムネイル（16:9、実写差し替え枠） */
+.card-thumb {
+  margin: 0 0 14px;
+  aspect-ratio: 16 / 9;
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,0.95);
+  border-radius: 10px;
+  position: relative; overflow: hidden;
+}
+.card-thumb::after {
+  content: ""; position: absolute; inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,0.04) 0 2px, transparent 2px 5px);
+  pointer-events: none;
+}
+/* トップ：記事カードは雑誌式（箱にせず、写真＋明朝タイトルを紙面に直接置く） */
+.post-card {
+  background: transparent; border: none; border-radius: 0;
+  padding: 0 0 10px; overflow: visible;
+}
+.post-card:hover { box-shadow: none; transform: none; border-color: transparent; }
+.post-card h3 {
+  font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", "YuMincho", serif;
+  font-size: 20px;
+}
+.post-card.featured h3 { font-size: 23px; }
+.post-card.featured .card-thumb { aspect-ratio: 21 / 9; }
+
+/* トップ：カテゴリタグの色分け */
+.tag.tag-ping { background: #E0F2F7; color: var(--cat-ping); }
+.tag.tag-fps { background: #F0EAFB; color: var(--cat-fps); }
+.tag.tag-pc { background: #E7EEFC; color: var(--cat-pc); }
+.tag.tag-network { background: #E2F3F0; color: var(--cat-network); }
+.tag.tag-gadget { background: #FBF0DC; color: var(--cat-gadget); }
+.tag.tag-ai { background: #ECEAFB; color: var(--cat-ai); }
+.tag.tag-money { background: #E4F2E7; color: var(--cat-money); }
+
+/* トップ：ガジェット棚 */
+.gadget-shelf {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+}
+.gadget-tile {
+  background: var(--surface);
+  border: 1px solid var(--border); border-top: 4px solid var(--tile, var(--cat-gadget));
+  border-radius: 12px; padding: 20px 18px;
+  color: var(--text); display: block;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.gadget-tile:hover {
+  text-decoration: none; transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(11, 18, 32, 0.16);
+}
+.gadget-tile .gt-icon { color: var(--tile, var(--cat-gadget)); display: block; margin-bottom: 10px; }
+.gadget-tile strong { display: block; font-size: 16.5px; font-weight: 800; }
+.gadget-tile small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
+.gt-mic { --tile: var(--cat-gadget); }
+.gt-pad { --tile: var(--cat-fps); }
+.gt-keys { --tile: var(--cat-pc); }
+.gt-monitor { --tile: var(--cat-network); }
+.shelf-lead { color: var(--muted); margin: -8px 0 18px; }
+
+/* 実画像サムネイル（2026-12-12 組み込み。object-fit で枠に合わせて切り抜き） */
+.card-thumb img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; display: block;
+}
+.vcard .thumb { overflow: hidden; }
+.vcard .thumb img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; display: block;
+}
+.vcard .thumb .rank-badge, .vcard .thumb .paid-badge { z-index: 2; }
+
+/* 記事ページの見出しにはネオンティックを付けない（位置決めの巻き込み防止） */
+article.post h2::after { content: none; }
+
+/* ブログ：マストヘッドと特集バンド */
+.page-title {
+  font-size: 34px; font-weight: 800; color: var(--text);
+  margin: 36px 0 10px; line-height: 1.3;
+  border-left: 8px solid var(--mag); padding-left: 14px;
+}
+.blog-hero {
+  background: linear-gradient(120deg, #F4EBD9, #EEE1C8);
+  border: 1px solid var(--border);
+  border-left: 6px solid var(--mag);
+  border-radius: 12px; color: var(--text);
+  padding: 22px 26px; margin: 18px 0 6px;
+  display: flex; align-items: center; gap: 22px; flex-wrap: wrap;
+}
+.blog-hero .bh-icons { display: flex; gap: 16px; color: var(--cat-gadget); }
+.blog-hero p { margin: 0; font-size: 15.5px; flex: 1 1 260px; }
+.blog-hero strong { color: var(--text); font-size: 17px; }
+
+/* ブログ：カードの磨き上げ */
+.vcard { border-radius: 14px; border-color: var(--border); }
+.vcard .thumb { position: relative; }
+.vcard .thumb::after {
+  content: ""; position: absolute; inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,0.04) 0 2px, transparent 2px 5px);
+  pointer-events: none;
+}
+.vtitle { font-size: 15.5px; font-weight: 700; color: var(--text); }
+.rank-badge { background: var(--mag); color: #fff; }
+.paid-badge { background: rgba(6,10,19,0.92); color: var(--cta); }
+.src-tab.is-active { background: var(--brand); border-color: var(--brand); }
+
+/* ブログ：絞り込みチップのカテゴリ色（選択時） */
+.chip[data-cat="fortnite-ping"].is-active { background: var(--cat-ping); border-color: var(--cat-ping); }
+.chip[data-cat="fortnite-fps"].is-active { background: var(--cat-fps); border-color: var(--cat-fps); }
+.chip[data-cat="pc"].is-active { background: var(--cat-pc); border-color: var(--cat-pc); }
+.chip[data-cat="network"].is-active { background: var(--cat-network); border-color: var(--cat-network); }
+.chip[data-cat="gadget"].is-active { background: var(--cat-gadget); border-color: var(--cat-gadget); }
+.chip[data-cat="behavior"].is-active { background: var(--cat-behavior); border-color: var(--cat-behavior); }
+.chip[data-cat="ai"].is-active { background: var(--cat-ai); border-color: var(--cat-ai); }
+.chip[data-cat="money"].is-active { background: var(--cat-money); border-color: var(--cat-money); }
+.chip[data-cat="misc"].is-active { background: var(--cat-misc); border-color: var(--cat-misc); }
+.chip[data-cat="paid"].is-active { background: var(--mag); border-color: var(--mag); }
+
+@media (max-width: 720px) {
+  .gadget-shelf { grid-template-columns: 1fr 1fr; }
+  .page-title { font-size: 28px; margin-top: 28px; }
+  .blog-hero { padding: 18px 20px; }
+}
