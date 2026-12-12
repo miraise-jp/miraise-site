@@ -1,0 +1,45 @@
+/* Editorial companion for legacy pages. Loaded after style.css only on the 13 target pages. */
+:root{--bg:#f7f4ed;--surface:#fff;--border:#d8d9d2;--text:#141c20;--muted:#505e60;--brand:#12191e;--brand-dark:#0b151a;--cta:#64fce5;--cta-ink:#091b19;--link:#006459;--neon:#64fce5;--mag:#006459;--accent:#006459;--accent-soft:#e5f3ef}
+body{background:var(--bg);color:var(--text)}
+header.site,footer.site{background:#12191e;color:#fff;border:0}
+header.site .wrap,footer.site .wrap{max-width:1530px;padding-inline:5%}
+header.site .wrap{gap:18px;padding-block:14px}
+header.site .logo{color:#fff;border:0;font:900 25px/1.25 Georgia,"Yu Mincho",serif;letter-spacing:-.5px}
+header.site .logo small{color:#d3e2df;letter-spacing:0;font-size:11px;margin-top:4px}
+header.site nav.main a{color:#fff;font-size:14px;margin-left:16px}
+header.site nav.main a:hover{color:#64fce5}
+header.site .nav-menu summary{color:#fff;border-color:#64fce5;background:#12191e}
+header.site .nav-menu-list{background:#fff;z-index:20}
+header.site .nav-menu-list a{color:#141c20}
+footer.site{padding-block:30px;text-align:center}
+footer.site a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+footer.site .disclosure{color:#d3e2df}
+main.article-main{padding:clamp(28px,5vw,64px) 0 64px}
+.wrap.narrow{max-width:850px;padding-inline:clamp(18px,4vw,40px)}
+article.post{overflow-wrap:anywhere;font-size:16px;line-height:1.9}
+article.post h1,.page-title{font-family:"Noto Serif CJK JP","Hiragino Mincho ProN","Yu Mincho",serif;font-size:clamp(27px,4vw,42px);line-height:1.4;letter-spacing:-.02em;color:#141c20}
+article.post h1{border-top:5px solid #006459;padding-top:22px;margin-bottom:14px}
+article.post h2{display:block;font-family:"Noto Serif CJK JP","Hiragino Mincho ProN","Yu Mincho",serif;font-size:clamp(22px,3vw,29px);line-height:1.5;border:0;border-bottom:1px solid #b9c8c3;padding:0 0 10px;margin:42px 0 18px}
+article.post h2::after{content:none}
+article.post h3{font-size:19px;line-height:1.55}
+article.post .date,article.post .author{color:#505e60}
+article.post img{max-width:100%;height:auto}
+article.post table{display:block;max-width:100%;overflow-x:auto;background:#fff}
+article.post th,article.post td{overflow-wrap:normal}
+article.post a:not(.btn):not(.btn-amber):not(.rel-card){text-underline-offset:3px}
+.note-cta,.cta{background:#12191e;border-radius:4px;border-left:4px solid #64fce5}
+.note-cta .btn-amber,.cta .btn,.btn-cta{background:#64fce5;color:#091b19;border-radius:3px}
+.rel-card,.sample{border-color:#c8d3ce;border-radius:4px}
+main:not(.article-main)>.wrap{max-width:1180px;padding-inline:4%}
+main:not(.article-main) .hero{background:#12191e;color:#fff;padding:clamp(22px,4vw,44px);margin-top:24px;border-radius:4px}
+main:not(.article-main) .hero-copy h1,main:not(.article-main) .hero-copy .sub,main:not(.article-main) .hero-copy .catch,main:not(.article-main) .hero-fig .cap{color:#fff}
+main:not(.article-main) .hero-fig{background:#f7f4ed;color:#141c20;border-radius:4px;padding:12px}
+main:not(.article-main) .hero-fig .cap{color:#141c20}
+main:not(.article-main) h2{font-family:"Noto Serif CJK JP","Yu Mincho",serif}
+main:not(.article-main) .card,main:not(.article-main) .trust-item{border-radius:4px;border-color:#c8d3ce}
+main:not(.article-main) .card.featured{border-top:4px solid #006459}
+main:not(.article-main) .card .btn{background:#12191e;color:#fff;border-radius:3px}
+a:focus-visible,summary:focus-visible{outline:3px solid #008575;outline-offset:3px}
+header.site a:focus-visible,header.site summary:focus-visible,footer.site a:focus-visible{outline-color:#64fce5}
+@media(max-width:760px){header.site .wrap{gap:8px;padding-inline:4%}header.site .logo{font-size:21px;min-width:0}header.site .logo small{font-size:10px}header.site .nav-menu{flex-shrink:0}article.post{font-size:16px}article.post h2{margin-top:32px}main:not(.article-main) .hero{gap:20px}main:not(.article-main) .hero-fig{max-width:100%;min-width:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
