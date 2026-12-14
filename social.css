@@ -1,0 +1,16 @@
+/* MIRAise social navigation */
+.mira-social{display:flex;align-items:center;justify-content:center;gap:4px;flex-shrink:0}
+.mira-social a{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:#fff!important;text-decoration:none!important;border-radius:8px;transition:color .15s,background .15s}
+.mira-social a svg{width:22px;height:22px;flex:none;stroke-linecap:round;stroke-linejoin:round}
+.mira-social a:hover,.mira-social a:focus-visible{background:#ffffff18}
+.mira-social a:focus-visible{outline:2px solid #64fce5;outline-offset:2px}
+.mira-social a.mira-social-x:hover{color:#bfc9cf!important}
+.mira-social a.mira-social-instagram:hover{color:#f777a7!important}
+.mira-social a.mira-social-tiktok:hover{color:#25f4ee!important}
+.mira-social a.mira-social-note:hover{color:#41c9a2!important}
+header:not(.site){flex-wrap:wrap}
+header.site .wrap{flex-wrap:wrap}
+.mira-social-header{margin-left:auto}
+footer .mira-social-footer{width:100%;margin:8px 0}
+@media(max-width:1100px){header.site .mira-social-header{flex-basis:100%;justify-content:flex-end}}
+@media(max-width:760px){header .mira-social-header{flex-basis:100%;justify-content:flex-end;margin-top:0}header .mira-social{gap:2px}}
