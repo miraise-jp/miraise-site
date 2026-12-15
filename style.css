@@ -66,6 +66,7 @@ header.site .wrap {
 }
 nav.main a { margin-left: 18px; color: var(--text); font-size: 15px; }
 nav.main a:hover { color: var(--mag); }
+nav.main .nav-current { margin-left: 18px; color: var(--mag); font-size: 15px; font-weight: 700; cursor: default; }
 .nav-menu { display: none; }
 
 /* 共通 */
@@ -573,6 +574,7 @@ footer.site .foot-nav { margin-top: 12px; }
   header.site .wrap { flex-direction: column; align-items: stretch; gap: 8px; }
   nav.main { display: flex; flex-wrap: nowrap; justify-content: space-between; }
   nav.main a { margin: 0; font-size: 14px; white-space: nowrap; }
+  nav.main .nav-current { margin: 0; font-size: 14px; white-space: nowrap; }
 }
 
 /* モバイル（480px以下）：ヘッダーはロゴ＋noteボタン＋メニューに畳む */
@@ -581,6 +583,7 @@ footer.site .foot-nav { margin-top: 12px; }
   .logo { font-size: 18px; }
   nav.main { display: flex; align-items: center; }
   nav.main a { display: none; }
+  nav.main .nav-current { display: none; }
   nav.main a.nav-note {
     display: inline-block; margin: 0;
     background: var(--cta); color: var(--cta-ink);
@@ -608,6 +611,7 @@ footer.site .foot-nav { margin-top: 12px; }
     font-size: 15px; white-space: nowrap;
   }
   .nav-menu-list a:hover { color: var(--mag); text-decoration: none; background: #F1EAD9; }
+  .nav-menu-list .nav-current { display: block; color: var(--mag); font-weight: 700; padding: 9px 18px; font-size: 15px; white-space: nowrap; cursor: default; }
 }
 
 /* ブログ：カテゴリ別一覧 */

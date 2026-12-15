@@ -36,6 +36,7 @@
       if (k === 'off-5z8n') localStorage.removeItem('miraise_insider');
       var v = localStorage.getItem('miraise_insider');
       if (v) gtag('set', 'user_properties', { insider: v });
+      if (v) gtag('set', 'user_id', v);
     } catch (e) {}
   })();
 
@@ -52,7 +53,7 @@
 <script type="text/javascript">
   try {
     var iv = localStorage.getItem('miraise_insider');
-    if (iv && window.clarity) clarity('set', 'insider', iv);
+    if (iv && window.clarity) clarity('set', 'insider', iv); if (iv && window.clarity) clarity('identify', iv);
   } catch (e) {}
 </script>
 <!-- 構造化データ -->

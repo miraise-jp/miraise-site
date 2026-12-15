@@ -16,3 +16,4 @@
 #sort{font:inherit;color:inherit;background:white;border:1px solid #b6bdb9;padding:6px}
 footer{text-align:center}
 @media(max-width:430px){.filters>*{padding:7px}.filters input{font-size:16px}nav{gap:10px}header{gap:6px}}
+header nav .nav-current{color:#58efda;font-weight:700;cursor:default}

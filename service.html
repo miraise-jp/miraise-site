@@ -36,6 +36,7 @@
       if (k === 'off-5z8n') localStorage.removeItem('miraise_insider');
       var v = localStorage.getItem('miraise_insider');
       if (v) gtag('set', 'user_properties', { insider: v });
+      if (v) gtag('set', 'user_id', v);
     } catch (e) {}
   })();
 
@@ -52,7 +53,7 @@
 <script type="text/javascript">
   try {
     var iv = localStorage.getItem('miraise_insider');
-    if (iv && window.clarity) clarity('set', 'insider', iv);
+    if (iv && window.clarity) clarity('set', 'insider', iv); if (iv && window.clarity) clarity('identify', iv);
   } catch (e) {}
 </script>
 <link rel="stylesheet" href="social.css">
@@ -64,7 +65,7 @@
 <nav class="main">
 <a href="index.html">トップ</a>
 <a href="blog.html">ブログ</a>
-<a href="service.html">サービス</a>
+<span class="nav-current" aria-current="page">サービス</span>
 <a href="about.html">運営者情報</a>
 <a class="nav-note" href="https://note.com/brisk_zinnia5459" target="_blank" rel="noopener">note</a>
 </nav>
@@ -73,7 +74,7 @@
 <div class="nav-menu-list">
   <a href="index.html">トップ</a>
   <a href="blog.html">ブログ</a>
-  <a href="service.html">サービス</a>
+  <span class="nav-current" aria-current="page">サービス</span>
   <a href="about.html">運営者情報</a>
 </div>
 </details>
