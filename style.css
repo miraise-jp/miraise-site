@@ -588,7 +588,8 @@ footer.site .foot-nav { margin-top: 12px; }
     padding: 5px 16px; border-radius: 8px;
   }
   nav.main a.nav-note:hover { color: var(--cta-ink); filter: brightness(1.06); }
-  .nav-menu { display: block; position: relative; margin-left: 10px; }
+  header.site .wrap { position: relative; }
+  .nav-menu { display: block; position: static; margin-left: 10px; }
   .nav-menu summary {
     list-style: none; cursor: pointer; white-space: nowrap;
     color: var(--text); font-size: 14px;
