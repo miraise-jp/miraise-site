@@ -45,3 +45,17 @@
 @media(max-width:360px){.mr-corp-intro{padding:16px}.mr-cover .mr-rail{padding:10px}.mr .filters{padding:8px}}
 
 .mr header.site .nav-menu summary{background:#183c65;border-color:#90b4da;color:#fff!important}.mr .vcard .thumb:has(.mr-topic-image){position:relative;background-image:none!important}.mr .vcard .thumb .mr-topic-image{position:absolute}.mr .vcard .thumb .paid-badge{position:absolute}
+
+/* Keep intrinsic art dimensions from dictating card rows. */
+.mr-cover .mr-rail img{display:block;width:100%;height:auto;aspect-ratio:100/57;object-fit:cover}
+.mr-cover .mr-lead img{width:100%;height:auto;max-height:240px;aspect-ratio:1.48;align-self:center;object-fit:cover}
+.mr .m-featured img{height:auto;aspect-ratio:3/1;object-fit:cover}
+.mr-corp-intro{padding-block:clamp(20px,2.1vw,30px)}
+.mr .mr-cover h1{font-size:clamp(29px,3.7vw,52px)}
+@media(max-width:900px){.mr-cover .mr-lead img{aspect-ratio:2.1}}
+@media(max-width:590px){
+ .mr .m-featured img{width:70px;height:50px;aspect-ratio:7/5;object-fit:cover}
+ .mr .filters input{flex:1 0 100%;width:100%}
+ .mr .filters select{flex:1 1 92px;min-width:92px}
+ .mr .filters button{flex:0 0 auto;min-width:48px}
+}
