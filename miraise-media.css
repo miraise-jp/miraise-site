@@ -1,0 +1,47 @@
+/* MIRAise Media | core layout */
+:root{--mr-paper:#eaf0f7;--mr-surface:#fff;--mr-ink:#102744;--mr-muted:#455a73;--mr-accent:#1450aa;--mr-rule:#cad6e5;--mr-width:1336px}
+.mr>header,.mr header.site{background:#0b2545;color:#fff;border-bottom:4px solid #1978eb;padding-block:11px}
+.mr>header strong,.mr header.site .logo,.mr>header nav a,.mr header.site nav a,.mr header.site .nav-menu summary,.mr>header .mira-social-header a{color:#fff!important}
+.mr>header strong i,.mr>header nav .nav-current{color:#96caff}
+.mr>header .mira-social-header :is(svg,path,text),.mr>header .mira-social-header a{color:#fff!important}
+.mr>header a:focus-visible{outline-color:#8ec8ff}
+.mr>header .nav-menu[open] a{color:#102744!important}
+.mr header.site .nav-note{background:#dceaff!important;color:#102744!important}
+.mr header.site .logo small{color:#dbeaff!important}
+.mr>footer,.mr footer.site{background:#0b2545}
+.mr-corp-intro{background:linear-gradient(118deg,#0c2f61,#1554a2 76%,#1a62af);color:#fff;padding:clamp(25px,4vw,61px) clamp(19px,4vw,61px);border-radius:14px;margin:0 0 22px}
+.mr .mr-cover{margin-top:clamp(14px,3vw,36px)}
+.mr .mr-cover h1{font-size:clamp(30px,4.2vw,60px);max-width:none;letter-spacing:-.045em;line-height:1.15;margin:.16em 0 .3em}
+.mr-corp-intro .mr-kicker{color:#b5d9ff}
+.mr-corp-intro p{max-width:48em;margin:0;color:#ecf5ff}
+.mr-cover .mr-spread{border:none;grid-template-columns:minmax(0,1.95fr) minmax(255px,1fr);padding:0;gap:16px}
+.mr-cover .mr-lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);grid-template-rows:repeat(3,min-content);align-content:center;gap:8px 16px;background:#fff;border:1px solid var(--mr-rule);padding:clamp(15px,2vw,34px);border-radius:12px;text-decoration:none}
+.mr-cover .mr-lead img{grid-column:2;grid-row:1/span 3;height:100%;aspect-ratio:1.4;object-fit:cover}
+.mr-cover .mr-lead>span,.mr-cover .mr-lead>strong,.mr-cover .mr-lead>small{grid-column:1}
+.mr-cover .mr-lead-title{font:850 clamp(21px,2.35vw,37px)/1.2 var(--mr-head)}
+.mr-cover .mr-rail{background:#fff;border:1px solid var(--mr-rule);border-radius:12px;padding:14px 16px}
+.mr-cover .mr-rail h2{color:#164c93}
+.mr-cover .mr-rail strong{font-family:var(--mr-head)}
+.mr .row h2{border-top:0;border-left:4px solid #1978eb;padding:0 0 0 12px;letter-spacing:-.02em}
+.mr .strip{background:#dbe6f3;border-color:#cad6e5}
+.mr .intro{background:#fff;border:1px solid var(--mr-rule);border-left:5px solid #1978eb;border-radius:10px;margin:18px 0 12px;padding:clamp(17px,3vw,34px)}
+.mr .intro h1{font:850 clamp(31px,4.2vw,58px)/1.2 var(--mr-head);letter-spacing:-.047em}
+.mr .filters{border-radius:10px}
+.mr .card,.mr .vcard,.mr .cost-paths,.mr .m-featured a{border-radius:10px}
+.mr .cost-paths{border-top-color:#1978eb}
+.mr .vcard .thumb:has(.mr-topic-image) :is(img,svg):not(.mr-topic-image){display:none}
+.mr .vcard .thumb{isolation:isolate}
+.mr .vcard .thumb .mr-topic-image{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0}
+.mr-topic-name{position:absolute;bottom:9px;left:9px;z-index:1;padding:3px 8px;border-radius:4px;background:#092849;color:#fff;font-size:11px;font-weight:800}
+.mr .paid-badge{z-index:2}
+.mr .post{border-top:4px solid #1978eb;border-radius:12px}
+.mr .post h1{font:850 clamp(27px,4vw,49px)/1.2 var(--mr-head);letter-spacing:-.035em}
+.mr .post h2{border-left-color:#1978eb}
+.mr .post .mr-article-topic{margin:16px 0 20px;border-radius:10px;overflow:hidden;background:#dbe6f3}
+.mr .post .mr-article-topic img{width:100%;aspect-ratio:3/1;display:block;object-fit:cover}
+.mr .post .mr-article-topic figcaption{font-size:.78rem;color:#34516c;padding:5px 12px;background:#e2ecf7}
+@media(max-width:900px){.mr-cover .mr-lead{grid-template-columns:1fr}.mr-cover .mr-lead img{grid-column:1;grid-row:auto;aspect-ratio:2.1;height:auto}}
+@media(max-width:760px){.mr>header .mira-social-header a{color:white!important}.mr-cover .mr-spread{grid-template-columns:1fr}.mr-cover .mr-lead{padding:14px}.mr .post .mr-article-topic img{aspect-ratio:2.4}}
+@media(max-width:360px){.mr-corp-intro{padding:16px}.mr-cover .mr-rail{padding:10px}.mr .filters{padding:8px}}
+
+.mr header.site .nav-menu summary{background:#183c65;border-color:#90b4da;color:#fff!important}.mr .vcard .thumb:has(.mr-topic-image){position:relative;background-image:none!important}.mr .vcard .thumb .mr-topic-image{position:absolute}.mr .vcard .thumb .paid-badge{position:absolute}
