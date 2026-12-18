@@ -74,3 +74,15 @@ body.mr{background:var(--mr-paper);color:var(--mr-ink);font-family:var(--mr-head
 .mr-pages .mira-social-footer a .social-label{color:#fff9f3}
 @media(max-width:760px){.mr>header:not(.site) nav{order:3;width:100%;gap:4px 13px}.mr>header:not(.site){padding-block:8px}.mr-spread{grid-template-columns:minmax(0,1fr)}.mr-rail{padding:0;border-left:0}.mr-rail a{grid-template-columns:76px minmax(0,1fr)}.mr .m-featured img{aspect-ratio:1.4}.mr-pages .article-main>.wrap.narrow{padding-inline:12px}.mr .filters select{min-width:0;max-width:100%}}
 @media(prefers-reduced-motion:reduce){.mr *{scroll-behavior:auto!important}}
+
+/* Keep the mobile menu and policy masthead legible on the paper header. */
+.mr header.site .logo small{color:var(--mr-muted)}
+.mr header.site nav a:hover{color:var(--mr-accent)}
+.mr header.site .nav-menu summary{background:var(--mr-surface);border-color:#8d8379;color:var(--mr-ink);min-height:44px;display:flex;align-items:center}
+.mr-pages .post h1{border:0;margin:.28em 0 .36em;padding:0}
+.mr-pages .post .mr-kicker{display:block;margin:0 0 10px}
+.mr-pages main:not(.article-main) .hero{background:var(--mr-surface);border:1px solid var(--mr-rule);border-top:4px solid var(--mr-accent)}
+.mr-pages main:not(.article-main) .hero-copy h1,.mr-pages main:not(.article-main) .hero-copy .sub,.mr-pages main:not(.article-main) .hero-copy .catch{color:var(--mr-ink)}
+.mr-pages main:not(.article-main) .hero-fig{background:var(--mr-paper)}
+.mr-pages main:not(.article-main) .card.featured{border-top-color:var(--mr-accent)}
+.mr-lead,.mr-rail a,.mr .strip a{overflow-wrap:anywhere}
