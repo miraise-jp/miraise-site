@@ -16,6 +16,11 @@ blog.html の「記事一覧グリッド」と「新着記事」セクション�
   それ以外は無料扱いで追加して summary の "paid_unverified" に新規タイトルを列挙する
   （呼び出し側が目視確認するための合図）。
 - 「人気記事」セクションは note の閲覧数ベースの手動キュレーションなので触らない。
+- 記事ごとの表示上書き（ARTICLE_OVERRIDES）: 特定記事のサムネイル写真とテーマ表示は
+  カテゴリ判定（data-cat）と切り離して記事IDで固定でき、再同期でも上書きされない。
+  上書き登録が無い新規記事はカテゴリ別SVGアイコンで追加されるが、その場合は
+  summary の "photo_unregistered" にタイトルを列挙し、写真・テーマ未登録である
+  ことを呼び出し側へ明示する（無言で汎用アイコンのまま流さない）。
 - blog.html 内の note 記事リンクには計測用パラメータ ?ref=blog-list を付ける。
   既存カードとの照合ではクエリ文字列を除いて同一判定する（付けたまま照合すると
   既存記事を新規と誤認して二重追加してしまうため）。
@@ -79,6 +84,80 @@ def svg_icon(cat, size):
         f'stroke="currentColor" stroke-width="1.6" stroke-linecap="round" '
         f'stroke-linejoin="round" aria-hidden="true">{ICONS[cat]}</svg>'
     )
+
+
+# 記事ごとの表示上書き（note記事ID -> 表示設定）
+# カテゴリ（data-cat）は自動判定のまま変えず、サムネイル写真とテーマ表示だけを
+# 記事単位で固定する。グリッドへの新規追加（render_grid_card）と新着ミニカード
+# （render_mini）の両方で参照され、再同期でカテゴリ別SVGへ戻ることを防ぐ。
+# 2026-12-19 新設: 「ゲーム環境の配線整理」はトップ（写真＋テーマ「ゲーム」）と
+# 一覧グリッド（ガジェットのSVG）で表示が割れたため、トップ側に合わせて固定する。
+ARTICLE_OVERRIDES = {
+    "nff86a1988bec": {  # ゲーム環境の配線整理｜コントローラー周りをすっきりさせる収納のコツ（2026-12-18公開）
+        "photo": "assets/media-photo-daily-01.webp",  # トップページと同じ写真
+        "group": "ゲーム",
+        "image": "controller",
+        "theme_label": "ゲーム",
+    },
+    # 2026-12-19 公開の6件。写真はトップページ（index.html）のカードと同じものを
+    # 記事IDで固定する（一覧グリッド・新着ミニでも同じ写真になる）。
+    # テーマ（data-group）はブログ側の絞り込み語彙に合わせる: ガジェット系は
+    # 画面JSのカテゴリ既定（gadget -> スマホ PC 音声）を明示化し、misc 2件は
+    # 暮らしに寄せる。表示ラベルは記事の主題どおり「ガジェット」「暮らし」。
+    "nb486478755c4": {  # クリスマスセールのガジェット10選。まずは充電まわりと定番から（Day1）
+        "photo": "assets/media-photo-daily-04.webp",
+        "group": "スマホ PC 音声",
+        "image": "laptop-desk",
+        "theme_label": "ガジェット",
+    },
+    "nb0ff17f016a7": {  # 自分へのご褒美に。クリスマスセールのガジェット10選（Day2）
+        "photo": "assets/media-photo-daily-03.webp",
+        "group": "スマホ PC 音声",
+        "image": "headphones",
+        "theme_label": "ガジェット",
+    },
+    "ne1e3cf7b49b7": {  # プレゼントに選びたい、クリスマスセールのガジェット10選（Day3）
+        "photo": "assets/media-photo-daily-02.webp",
+        "group": "スマホ PC 音声",
+        "image": "headphones",
+        "theme_label": "ガジェット",
+    },
+    "n6ecb41ad5f4f": {  # セール終了前に。駆け込みで見る実用ガジェット10選（Day4）
+        "photo": "assets/media-photo-daily-01.webp",
+        "group": "スマホ PC 音声",
+        "image": "laptop-desk",
+        "theme_label": "ガジェット",
+    },
+    "n87936d8ead81": {  # セールの『昨日→今日』を並べようとして、Amazonの規約で手が止まった話
+        "photo": "assets/media-photo-daily-01.webp",
+        "group": "暮らし",
+        "image": "laptop-desk",
+        "theme_label": "暮らし",
+    },
+    "n09dda313c98c": {  # 電子レンジの「突沸」は本当に危ない。仕組みと防ぎ方
+        "photo": "assets/media-photo-daily-01.webp",
+        "group": "暮らし",
+        "image": "laptop-desk",
+        "theme_label": "暮らし",
+    },
+}
+
+
+def note_id_of(url):
+    """note記事URLから記事ID（n + 英数字）を取り出す。取れなければ空文字。"""
+    m = re.search(r"/n/(n[0-9a-z]+)", url or "")
+    return m.group(1) if m else ""
+
+
+def apply_override(rec):
+    """ARTICLE_OVERRIDES に登録された記事の写真・テーマ表示を固定値で上書きする。"""
+    ov = ARTICLE_OVERRIDES.get(note_id_of(rec.get("url", "")))
+    if ov:
+        rec["photo"] = ov["photo"]
+        rec["group"] = ov["group"]
+        rec["image_key"] = ov["image"]
+        rec["theme_label"] = ov["theme_label"]
+    return rec
 
 
 def guess_category(title):
@@ -157,6 +236,8 @@ def parse_grid(page):
             return am.group(1) if am else default
         svg_m = re.search(r'(<svg.*?</svg>)', raw, re.DOTALL)
         th_m = re.search(r'<span class="thumb (th-[a-z]+)">', raw)
+        img_m = re.search(r'<img class="mr-topic-image" src="([^"]*)"', raw)
+        label_m = re.search(r'<span class="mr-topic-name">([^<]*)</span>', raw)
         rec = {
             "url": url,
             "cat": attr("cat"),
@@ -167,9 +248,14 @@ def parse_grid(page):
             "raw": raw,
             "svg": svg_m.group(1) if svg_m else "",
             "th": th_m.group(1) if th_m else "",
+            "photo": img_m.group(1) if img_m else "",
+            "group": attr("group"),
+            "image_key": attr("image"),
+            "theme_label": html.unescape(label_m.group(1)) if label_m else "",
             "is_note": any(h in url for h in NOTE_HOSTS),
             "pub": None,
         }
+        apply_override(rec)
         records[url] = rec
         order.append(url)
     return records, order
@@ -185,10 +271,25 @@ def render_grid_card(rec):
     href = rec["url"]
     if any(h in href for h in NOTE_HOSTS) and "?" not in href:
         href = href + "?ref=blog-list"
+    group_attr = ""
+    if rec.get("group"):
+        group_attr = f' data-group="{html.escape(rec["group"], quote=True)}"'
+    image_attr = ""
+    if rec.get("image_key"):
+        image_attr = f' data-image="{html.escape(rec["image_key"], quote=True)}"'
+    if rec.get("photo"):
+        # 写真カード（既存の写真カードと同じ並び: img -> テーマラベル -> 有料バッジ）
+        label = html.escape(rec.get("theme_label", ""), quote=False)
+        thumb_inner = (
+            f'<img class="mr-topic-image" src="{rec["photo"]}" alt="" width="640" height="300" loading="lazy">'
+            f'<span class="mr-topic-name">{label}</span>{badge}'
+        )
+    else:
+        thumb_inner = f'{svg_icon(cat, 52)}{badge}'
     return (
-        f'<a class="vcard article-item" data-cat="{cat}" data-title="{title_attr}" '
+        f'<a class="vcard article-item" data-cat="{cat}"{group_attr}{image_attr} data-title="{title_attr}" '
         f'data-date="{rec["date"]}" data-pv="0"{paid_attr} href="{href}" target="_blank" rel="noopener">\n'
-        f'          <span class="thumb {th}">{svg_icon(cat, 52)}{badge}</span>\n'
+        f'          <span class="thumb {th}">{thumb_inner}</span>\n'
         f'          <span class="vbody"><span class="vtitle">{title_text}</span>'
         f'<span class="vmeta">{catname} ・ {rec["date"]}</span></span>\n'
         f'        </a>'
@@ -197,15 +298,23 @@ def render_grid_card(rec):
 
 def render_mini(rec):
     catname = CATS[rec["cat"]][0]
-    svg44 = rec["svg"].replace('width="52"', 'width="44"').replace('height="52"', 'height="44"')
     title_text = html.escape(rec["title"], quote=False)
     paid_suffix = " ・ 有料" if rec["paid"] else ""
     href = rec["url"]
     if any(h in href for h in NOTE_HOSTS) and "?" not in href:
         href = href + "?ref=blog-list"
+    if note_id_of(rec["url"]) in ARTICLE_OVERRIDES and rec.get("photo"):
+        # 表示上書き対象の記事は、新着ミニカードでも写真＋テーマ表示を維持する
+        label = html.escape(rec.get("theme_label", ""), quote=False)
+        thumb_inner = (
+            f'<img class="mr-topic-image" src="{rec["photo"]}" alt="" width="640" height="300" loading="lazy">'
+            f'<span class="mr-topic-name">{label}</span>'
+        )
+    else:
+        thumb_inner = rec["svg"].replace('width="52"', 'width="44"').replace('height="52"', 'height="44"')
     return (
         f'<a class="vcard mini" href="{href}" target="_blank" rel="noopener">\n'
-        f'          <span class="thumb {rec["th"]}">{svg44}</span>\n'
+        f'          <span class="thumb {rec["th"]}">{thumb_inner}</span>\n'
         f'          <span class="vbody"><span class="vtitle">{title_text}</span>'
         f'<span class="vmeta">{catname} ・ {rec["date"]}{paid_suffix}</span></span>\n'
         f'        </a>'
@@ -329,6 +438,7 @@ def main():
 
     added = []
     paid_unverified = []
+    photo_unregistered = []
     new_urls = set()
     for it in rss_items:
         url = it["link"]
@@ -336,7 +446,10 @@ def main():
             continue
         cat = guess_category(it["title"])
         # 有料記事の正本リスト（2026-12-09 総点検で確定。タイトル判定だけでは漏れるため ID でも判定する）
-        PAID_IDS = {"na8cdbe018b1d", "n345410d0a249", "n15841813c3a3", "ncead823e99d9"}
+        PAID_IDS = {
+            "na8cdbe018b1d", "n345410d0a249", "n15841813c3a3", "ncead823e99d9",
+            "n7236d3502bb1",  # No.10 行動分析・第1回（部分有料・2026-12-09確認）
+        }
         paid = ("有料" in it["title"]) or any(pid in url for pid in PAID_IDS)
         rec = {
             "url": url,
@@ -347,9 +460,14 @@ def main():
             "paid": paid,
             "svg": svg_icon(cat, 52),
             "th": CATS[cat][1],
+            "photo": "",
+            "group": "",
+            "image_key": "",
+            "theme_label": "",
             "is_note": True,
             "pub": it["pub"],
         }
+        apply_override(rec)
         rec["raw"] = render_grid_card(rec)
         records[url] = rec
         order.append(url)
@@ -357,6 +475,10 @@ def main():
         added.append({"title": it["title"], "url": url, "cat": cat, "date": it["date"], "paid": paid})
         if not paid:
             paid_unverified.append(it["title"])
+        if not rec["photo"]:
+            # 写真・テーマの上書き登録が無い記事はSVGアイコンで追加される。
+            # 無言で流さず、未登録であることを summary へ記録する。
+            photo_unregistered.append(it["title"])
 
     changed = False
     new_page = page
@@ -381,6 +503,7 @@ def main():
     print(json.dumps({
         "added": added,
         "paid_unverified": paid_unverified,
+        "photo_unregistered": photo_unregistered,
         "changed": changed,
         "sitemap_lastmod_updated": sitemap_updated,
         "dry_run": args.dry_run,
