@@ -34,6 +34,7 @@
 .mr-feed-article .post [style*="background:#0E3B30"]{color:#fff!important}
 .mr-feed-article .post th{color:#263a50;}
 .mr-feed-article .post td{color:#263a50}
+.mr-feed-article .post table td a:not([style*="background"]){color:#154982!important}
 :root:not([data-feed-theme=light]) .mr-feed-article .post th:not([style*="background"]){background:#313943;color:var(--ft)}
 @media(max-width:760px){.mr-feed-article header.site>.wrap{gap:5px 8px}.mr-feed-article header.site .logo{margin-right:auto}.mr-feed-article header.site .nav-menu{order:4}.mr-feed-article header.site .feed-search{order:3}.mr-feed-article header.site .mira-social-header{order:5}}
 
