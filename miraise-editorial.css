@@ -98,3 +98,5 @@ body.mr{background:var(--mr-paper);color:var(--mr-ink);font-family:var(--mr-head
 }
 
 @media(max-width:760px){.mr header.site nav.main a.nav-note{background:#f1e1d8;color:#7c2c18;border:1px solid #c09886;filter:none}.mr header.site nav.main a.nav-note:hover{background:#ecd2c4;color:#671f0c}}
+
+.mr-pages main:not(.article-main) .hero-copy p{color:var(--mr-ink)}
